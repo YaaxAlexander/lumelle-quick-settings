@@ -23,7 +23,7 @@
 
     <!-- Popup -->
     <entry name="tiles" type="StringList">
-      <default>wifi,bluetooth,nightlight,dnd,airplane,powerprofile,microphone,kdeconnect,keepawake,darkmode,clipboard,colorpicker,hotspot,vpn</default>
+      <default>wifi,bluetooth,dnd,airplane,powerprofile,microphone,kdeconnect,keepawake,clipboard,colorpicker,hotspot,vpn</default>
     </entry>
     <entry name="showSliders" type="Bool">
       <default>true</default>
