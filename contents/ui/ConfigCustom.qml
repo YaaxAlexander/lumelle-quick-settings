@@ -62,8 +62,6 @@ KCM.SimpleKCM {
     property var cfg_headerIconSizeDefault
     property var cfg_headerHeight
     property var cfg_headerHeightDefault
-    property var cfg_headerBadge
-    property var cfg_headerBadgeDefault
     property var cfg_colorHistory
     property var cfg_colorHistoryDefault
     property var cfg_lightColorScheme

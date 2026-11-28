@@ -33,7 +33,6 @@ KCM.SimpleKCM {
     // 1 = Default, 2 = Large; 0 was Small and now counts as Default
     property int cfg_headerIconSize
     property alias cfg_headerHeight: headerHeightCombo.currentIndex
-    property alias cfg_headerBadge: headerBadgeCombo.currentIndex
     property alias cfg_animateClick: clickCheck.checked
 
     // Defaults Plasma passes in alongside the values
@@ -57,7 +56,6 @@ KCM.SimpleKCM {
     property bool cfg_showNotificationsTabDefault
     property int cfg_headerIconSizeDefault
     property int cfg_headerHeightDefault
-    property int cfg_headerBadgeDefault
     property bool cfg_animateClickDefault
 
     // Custom tiles: edited on the Custom Tiles page (only the page on screen is saved)
@@ -270,11 +268,6 @@ KCM.SimpleKCM {
             text: i18n("Notifications")
         }
 
-        QQC2.ComboBox {
-            id: headerBadgeCombo
-            Kirigami.FormData.label: i18n("Header shows:")
-            model: [i18n("Battery (on laptops)"), i18n("CPU and RAM usage"), i18n("GPU and VRAM usage"), i18n("Nothing")]
-        }
         QQC2.ComboBox {
             id: headerHeightCombo
             Kirigami.FormData.label: i18n("Header height:")

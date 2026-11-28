@@ -9,7 +9,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCMUtils
 
 // The popup, in Laetum Launcher's design language:
-//   opaque header band (battery + buttons, or Back + page title on a drill-in page)
+//   opaque header band (battery and layout pills + buttons, or Back + page title on a drill-in page)
 //   hairline with the sliding accent tab indicator: Controls · Notifications
 //   body: the current tab or a drill-in page
 // Tabs and pages are each loaded on their own, so a broken or missing Plasma component
@@ -208,34 +208,69 @@ FocusScope {
                 corners.bottomRightRadius: 0
             }
 
-            // Home: the ring (battery on laptops, or CPU or GPU usage), plus System Settings and Power
+            // Home, as in Quick Settings: battery and keyboard layout pills on the left; screenshot,
+            // System Settings and Power as round buttons on the right
             RowLayout {
                 id: homeHeader
                 anchors.fill: parent
                 anchors.leftMargin: panel.pad
                 anchors.rightMargin: panel.pad
-                spacing: Kirigami.Units.largeSpacing
+                spacing: Kirigami.Units.smallSpacing
                 visible: !panel.pageOpen
 
+                readonly property real pillHeight: panel.thinHeader ? Kirigami.Units.gridUnit * 1.6 : Kirigami.Units.gridUnit * 2.2
+
                 Loader {
-                    id: headerBadge
+                    id: batteryPill
                     readonly property bool shown: status === Loader.Ready && item.available
-                    Layout.fillWidth: true
+                    Layout.preferredHeight: homeHeader.pillHeight
                     visible: shown
-                    source: ["BatteryBadge.qml", "CpuBadge.qml", "GpuBadge.qml", ""][Math.max(0, Math.min(3, Plasmoid.configuration.headerBadge))]
-                    onLoaded: item.thin = Qt.binding(() => panel.thinHeader)
+                    source: "BatteryPill.qml"
                 }
 
-                // Without a ring (no battery, or switched off) the header only has the buttons, on the right
+                // Its own Loader: without the keyboard layout module only this pill goes away
+                Loader {
+                    id: keyboardPill
+                    readonly property bool shown: status === Loader.Ready && item.hasLayouts
+                    Layout.preferredHeight: homeHeader.pillHeight
+                    visible: shown
+                    // Created as a pill from the start, not as the panel icon and then switched
+                    Component.onCompleted: setSource("KeyboardLayoutIndicator.qml", {
+                        "pill": true,
+                        "iconSize": Kirigami.Units.iconSizes.smallMedium
+                    })
+                }
+
                 Item {
                     Layout.fillWidth: true
-                    visible: !headerBadge.shown
                 }
 
                 RowLayout {
-                    spacing: Math.round(panel.headerIconSize * 0.5)
+                    spacing: Kirigami.Units.smallSpacing
 
-                    HeaderButton {
+                    // Click for a region, like the Screenshot tile; right-click or press and
+                    // hold for the other modes
+                    HeaderRoundButton {
+                        id: screenshotButton
+                        iconSize: panel.headerIconSize
+                        thin: panel.thinHeader
+                        iconName: "camera-photo-symbolic"
+                        tooltip: i18n("Screenshot of a region (right-click for more)")
+                        onClicked: screenshot.capture("RectangularRegionScreenShot")
+                        onPressAndHold: screenshot.menu.openRelative()
+
+                        MouseArea {
+                            anchors.fill: parent
+                            acceptedButtons: Qt.RightButton
+                            onClicked: screenshot.menu.openRelative()
+                        }
+
+                        ScreenshotControl {
+                            id: screenshot
+                            visualParent: screenshotButton
+                        }
+                    }
+                    HeaderRoundButton {
                         iconSize: panel.headerIconSize
                         thin: panel.thinHeader
                         iconName: "configure-symbolic"
@@ -245,7 +280,7 @@ FocusScope {
                             root.expanded = false;
                         }
                     }
-                    HeaderButton {
+                    HeaderRoundButton {
                         id: powerButton
                         iconSize: panel.headerIconSize
                         thin: panel.thinHeader

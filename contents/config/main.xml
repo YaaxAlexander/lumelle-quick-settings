@@ -23,7 +23,7 @@
 
     <!-- Popup -->
     <entry name="tiles" type="StringList">
-      <default>wifi,bluetooth,nightlight,dnd,airplane,powerprofile,microphone,kdeconnect,keepawake,darkmode,clipboard,colorpicker,screenshot,hotspot,vpn</default>
+      <default>wifi,bluetooth,nightlight,dnd,airplane,powerprofile,microphone,kdeconnect,keepawake,darkmode,clipboard,colorpicker,hotspot,vpn</default>
     </entry>
     <entry name="showSliders" type="Bool">
       <default>true</default>
@@ -46,10 +46,6 @@
     </entry>
     <!-- 0 = Default, 1 = Thin -->
     <entry name="headerHeight" type="Int">
-      <default>0</default>
-    </entry>
-    <!-- The header's ring: 0 = battery, 1 = CPU and RAM, 2 = GPU and VRAM, 3 = nothing -->
-    <entry name="headerBadge" type="Int">
       <default>0</default>
     </entry>
     <!-- Remembered between runs -->
