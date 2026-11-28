@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
 
-// Tiles, sliders and the now-playing card. Every tile and row is its own Loader, so a
+// Sliders, tiles and the now-playing card. Every tile and row is its own Loader, so a
 // missing Plasma component only hides that part.
 Item {
     id: controls
@@ -40,30 +40,6 @@ Item {
         anchors.top: parent.top
         spacing: Math.round(Kirigami.Units.largeSpacing * 2.5)
 
-        GridLayout {
-            id: grid
-            Layout.fillWidth: true
-            columns: 3
-            rowSpacing: Math.round(Kirigami.Units.largeSpacing * 1.25)
-            columnSpacing: rowSpacing
-
-            Repeater {
-                model: Plasmoid.configuration.tiles
-
-                delegate: Loader {
-                    required property string modelData
-                    readonly property bool shown: status === Loader.Ready && item.available
-
-                    visible: shown
-                    source: controls.tileFiles[modelData] ? "../tiles/" + controls.tileFiles[modelData] : ""
-                    Layout.fillWidth: true
-                    // Equal preferred widths + fillWidth = three equal columns
-                    Layout.preferredWidth: Kirigami.Units.gridUnit
-                    Layout.preferredHeight: Kirigami.Units.gridUnit * 4.8
-                }
-            }
-        }
-
         ColumnLayout {
             Layout.fillWidth: true
             spacing: Kirigami.Units.largeSpacing
@@ -84,6 +60,30 @@ Item {
                 visible: shown
                 active: Plasmoid.configuration.showSliders
                 source: "../rows/BrightnessRows.qml"
+            }
+        }
+
+        GridLayout {
+            id: grid
+            Layout.fillWidth: true
+            columns: 2
+            rowSpacing: Math.round(Kirigami.Units.largeSpacing * 1.25)
+            columnSpacing: rowSpacing
+
+            Repeater {
+                model: Plasmoid.configuration.tiles
+
+                delegate: Loader {
+                    required property string modelData
+                    readonly property bool shown: status === Loader.Ready && item.available
+
+                    visible: shown
+                    source: controls.tileFiles[modelData] ? "../tiles/" + controls.tileFiles[modelData] : ""
+                    Layout.fillWidth: true
+                    // Equal preferred widths + fillWidth = two equal columns
+                    Layout.preferredWidth: Kirigami.Units.gridUnit
+                    Layout.preferredHeight: Kirigami.Units.gridUnit * 3
+                }
             }
         }
 
