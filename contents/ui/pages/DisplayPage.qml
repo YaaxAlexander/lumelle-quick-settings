@@ -25,8 +25,10 @@ ColumnLayout {
 
     spacing: Kirigami.Units.largeSpacing
 
+    // Hidden so it takes no cell (and no spacing) in the layout; it keeps working
     DarkModeControl {
         id: darkMode
+        visible: false
     }
 
     ColumnLayout {

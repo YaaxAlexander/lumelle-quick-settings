@@ -14,5 +14,6 @@ Tile {
 
     DarkModeControl {
         id: darkMode
+        visible: false
     }
 }
