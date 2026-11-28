@@ -27,7 +27,7 @@ Item {
 
     // What the tile and the switch show: the side just asked for, until a read-back has that
     // side, the 6 s timeout passes or the popup closes, so they don't flip back while it
-    // applies. toggle() still goes by isDark, what is really applied.
+    // applies. toggle() goes by shownDark, so a second click while a side is pending reverts it.
     property var pendingDark: undefined
     readonly property bool shownDark: pendingDark ?? isDark
 
@@ -44,7 +44,11 @@ Item {
     }
 
     function toggle() {
-        const toLight = isDark;
+        // Act on the side the user sees: during a pending switch a click means "go back"
+        const toLight = shownDark;
+        // current was read before that pending switch, so it can't tell which style and
+        // icons are applied now: when reverting, apply them instead of skipping equal ones
+        const reverting = pendingDark !== undefined;
         pendingDark = !toLight;
         pendingTimeout.restart();
         if (useLookAndFeel) {
@@ -60,18 +64,21 @@ Item {
                     config[leaving + key] = value;
                 }
             };
-            remember("ColorScheme", current.colorScheme);
-            remember("PlasmaStyle", current.plasmaStyle);
-            remember("IconTheme", current.iconTheme);
+            // When reverting, current still holds the other side's values: nothing to remember
+            if (!reverting) {
+                remember("ColorScheme", current.colorScheme);
+                remember("PlasmaStyle", current.plasmaStyle);
+                remember("IconTheme", current.iconTheme);
+            }
 
             const scheme = config[going + "ColorScheme"];
             const style = config[going + "PlasmaStyle"];
             const icons = config[going + "IconTheme"];
             let command = "plasma-apply-colorscheme " + quoted(scheme);
-            if (style && style !== current.plasmaStyle) {
+            if (style && (reverting || style !== current.plasmaStyle)) {
                 command += "; plasma-apply-desktoptheme " + quoted(style);
             }
-            if (icons && icons !== current.iconTheme) {
+            if (icons && (reverting || icons !== current.iconTheme)) {
                 // plasma-changeicons isn't on PATH; it lives in the libexec directory
                 command += "; for d in /usr/libexec /usr/lib/libexec /usr/lib64/libexec /usr/lib/*/libexec; do "
                     + "[ -x \"$d/plasma-changeicons\" ] && exec \"$d/plasma-changeicons\" " + quoted(icons) + "; done";
