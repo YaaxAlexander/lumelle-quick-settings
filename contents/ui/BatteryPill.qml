@@ -4,7 +4,8 @@ import org.kde.plasma.components as PC3
 import org.kde.kirigami as Kirigami
 
 // Laptops: a small pill in the header with the charge, as in Quick Settings. Whether it's
-// plugged in and charging, and the time left, are in the tooltip.
+// plugged in and charging, and the time left, are in the tooltip; a click opens the battery
+// page.
 Rectangle {
     id: pill
 
@@ -13,16 +14,22 @@ Rectangle {
     implicitHeight: Kirigami.Units.gridUnit * 2.2
     implicitWidth: batteryRow.implicitWidth + Kirigami.Units.largeSpacing * 2
     radius: height / 2
-    color: Qt.alpha(Kirigami.Theme.textColor, 0.1)
+    color: Qt.alpha(Kirigami.Theme.textColor, hover.hovered ? 0.16 : 0.1)
+    Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
-    Accessible.role: Accessible.StaticText
+    Accessible.role: Accessible.Button
     Accessible.name: i18nc("Battery charge, for screen readers", "Battery %1%", battery.percent)
     Accessible.description: pill.toolTipText
+    Accessible.onPressAction: root.pageRequested("battery")
 
     readonly property string toolTipText: battery.timeText !== "" ? battery.stateText + "\n" + battery.timeText : battery.stateText
 
     HoverHandler {
         id: hover
+        cursorShape: Qt.PointingHandCursor
+    }
+    TapHandler {
+        onTapped: root.pageRequested("battery")
     }
 
     PC3.ToolTip.text: pill.toolTipText

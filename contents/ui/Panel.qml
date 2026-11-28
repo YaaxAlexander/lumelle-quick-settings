@@ -54,6 +54,7 @@ FocusScope {
         "wifi": "pages/WifiPage.qml",
         "bluetooth": "pages/BluetoothPage.qml",
         "audio": "pages/AudioPage.qml",
+        "battery": "pages/BatteryPage.qml",
         "display": "pages/DisplayPage.qml",
         "clipboard": "pages/ClipboardPage.qml",
         "colors": "pages/ColorsPage.qml",
@@ -67,6 +68,7 @@ FocusScope {
         "wifi": "kcm_networkmanagement",
         "bluetooth": "kcm_bluetooth",
         "audio": "kcm_pulseaudio",
+        "battery": "kcm_powerdevilprofilesconfig",
         "display": "kcm_kscreen",
         "clipboard": "",
         "colors": "",
@@ -171,7 +173,7 @@ FocusScope {
     readonly property real bodyHeight: Math.max(controlsLoader.implicitHeight, Kirigami.Units.gridUnit * 12)
     // Pages laid out at a fixed height, without a list that scrolls on its own: these scroll
     // as a whole when taller than the body
-    readonly property var unscrolledPages: ["colors", "display", "hotspot", "nightlight"]
+    readonly property var unscrolledPages: ["battery", "colors", "display", "hotspot", "nightlight"]
 
     // The width can be dragged from the popup's edge (minimum and maximum differ); the height
     // follows the content only. The minimum keeps two tile columns readable: about 9.5 grid

@@ -24,7 +24,7 @@ plasmoidviewer -a . -l topedge -f horizontal
 ## Header
 
 - [ ] The header has no band of its own: pills and buttons sit on the popup's background, lined up with the sliders and tiles; the same on a page (Back, title, status, switch)
-- [ ] Laptop: a battery pill on the left with the icon and percentage; its tooltip shows the plugged in/charging state and the time left; desktop: no battery pill
+- [ ] Laptop: a battery pill on the left with the icon and percentage; its tooltip shows the plugged in/charging state and the time left; hovering it shows a hand cursor and a darker tint; desktop: no battery pill
 - [ ] Keyboard layout pill next to it shows the current layout; clicking opens the layout list and picking one switches it; the wheel cycles layouts; the tooltip shows the layout's full name; hidden without keyboard layouts
 - [ ] There's no CPU/GPU option any more, in the header or in the settings
 - [ ] Round buttons on the right: screenshot, System Settings, Power
@@ -85,6 +85,15 @@ plasmoidviewer -a . -l topedge -f horizontal
 - [ ] The switch in a page's header turns Wi-Fi / Bluetooth on and off
 - [ ] Pages slide in from the right and back out; Back and Esc return to the tabs; opening a page doesn't change the popup's height
 - [ ] With few tiles (a short Controls tab), pages still have room (at least about 12 grid units); lists scroll inside the page, and Colors, Display, Hotspot and Night Light scroll as a whole when they don't fit
+
+## Pages (battery)
+
+- [ ] Battery pill: a click opens the Battery page; the header shows the percentage and the state
+- [ ] Batteries: one row per battery, peripherals (mouse, keyboard, headset…) with their device icon; the laptop's battery shows the percentage, the time left while charging or on battery, the charge limit when one is set, and the health
+- [ ] Power mode: the available profiles, the active one tinted; clicking one switches it, and the Power Mode tile follows
+- [ ] Blocking sleep: apps keeping the computer awake are listed while they do; the section is hidden otherwise
+- [ ] Power management settings opens the power settings in System Settings
+- [ ] Taller than the popup's body, the page scrolls as a whole
 
 ## Settings
 
