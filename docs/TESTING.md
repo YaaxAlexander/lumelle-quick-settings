@@ -23,13 +23,14 @@ plasmoidviewer -a . -l topedge -f horizontal
 
 ## Header
 
+- [ ] The header has no band of its own: pills and buttons sit on the popup's background, lined up with the sliders and tiles; the same on a page (Back, title, status, switch)
 - [ ] Laptop: a battery pill on the left with the icon and percentage; its tooltip shows the plugged in/charging state and the time left; desktop: no battery pill
 - [ ] Keyboard layout pill next to it shows the current layout; clicking opens the layout list and picking one switches it; the wheel cycles layouts; the tooltip shows the layout's full name; hidden without keyboard layouts
 - [ ] There's no CPU/GPU option any more, in the header or in the settings
 - [ ] Round buttons on the right: screenshot, System Settings, Power
 - [ ] Screenshot button: click closes the popup and starts Spectacle's region selection; right-click and press and hold open the menu with the other modes, which work
 - [ ] The System Settings button opens System Settings, Power opens the session menu
-- [ ] Header height Thin: about half the height; the pills and the buttons fit, also with Large buttons and on a page (Back, title, status, switch)
+- [ ] Header height Thin: a lower header with less room around the round buttons; the pills and the buttons fit, also with Large buttons and on a page (Back, title, status, switch)
 - [ ] Opening and closing a page doesn't change the header's height, with Default and Thin height and with Default and Large buttons
 - [ ] Header buttons: Default and Large; a setting saved as the old Small shows as Default
 - [ ] About page: the website links to GitHub, "Report an issue" to the GitHub issues

@@ -1,16 +1,16 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
-import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PC3
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.private.sessions as Sessions
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCMUtils
 
-// The popup, in Laetum Launcher's design language:
-//   opaque header band (battery and layout pills + buttons, or Back + page title on a drill-in page)
-//   hairline with the sliding accent tab indicator: Controls · Notifications
+// The popup:
+//   header row on the popup's own background, as in Quick Settings (battery and layout pills +
+//   buttons, or Back + page title on a drill-in page)
+//   tabs with a sliding accent underline: Controls · Notifications
 //   body: the current tab or a drill-in page
 // Tabs and pages are each loaded on their own, so a broken or missing Plasma component
 // only affects that tab or page, never the whole popup.
@@ -18,8 +18,6 @@ FocusScope {
     id: panel
 
     readonly property int pad: Kirigami.Units.gridUnit
-    readonly property color hairline: Qt.alpha(Kirigami.Theme.textColor, 0.12)
-    readonly property color headerColor: Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.08)
     // Header buttons: Default or Large (the old Small, 0, shows as Default)
     readonly property int headerIconSize: Math.round(Kirigami.Units.iconSizes.smallMedium * (Plasmoid.configuration.headerIconSize >= 2 ? 1.6 : 1.3))
     readonly property bool thinHeader: Plasmoid.configuration.headerHeight === 1
@@ -189,7 +187,7 @@ FocusScope {
         anchors.fill: parent
         spacing: 0
 
-        // ---- Header: opaque band that reaches the popup's edges ----
+        // ---- Header: a row on the same background as the body, aligned with its margins ----
         Item {
             id: header
             Layout.fillWidth: true
@@ -197,23 +195,9 @@ FocusScope {
             // The taller of the two: the home header's round buttons and the page header's Back
             // button differ in height, and which one is taller depends on the size settings.
             readonly property real contentHeight: Math.max(pageHeader.implicitHeight, homeHeader.implicitHeight)
-            // Thin: about half the default, with just enough room around the buttons
-            implicitHeight: panel.thinHeader
-                ? Math.max(Kirigami.Units.gridUnit * 1.5, contentHeight) + Kirigami.Units.smallSpacing * 2
-                : Math.max(Kirigami.Units.gridUnit * 2.5, contentHeight) + Math.round(panel.pad * 1.5)
-
-            Kirigami.ShadowedRectangle {
-                readonly property real cornerRadius: Plasmoid.location === PlasmaCore.Types.TopEdge ? 0 : Kirigami.Units.cornerRadius
-                x: -panel.Kirigami.ScenePosition.x
-                y: -panel.Kirigami.ScenePosition.y
-                width: panel.Window.window ? panel.Window.width : header.width
-                height: header.height - y
-                color: panel.headerColor
-                corners.topLeftRadius: cornerRadius
-                corners.topRightRadius: cornerRadius
-                corners.bottomLeftRadius: 0
-                corners.bottomRightRadius: 0
-            }
+            // Without a band of its own there is no padding above and below; Thin keeps a lower
+            // minimum, and its buttons have less room around the icon
+            implicitHeight: Math.max(Kirigami.Units.gridUnit * (panel.thinHeader ? 1.5 : 2.5), contentHeight)
 
             // Home, as in Quick Settings: battery and keyboard layout pills on the left; screenshot,
             // System Settings and Power as round buttons on the right
@@ -352,13 +336,7 @@ FocusScope {
             }
         }
 
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 1
-            color: panel.hairline
-        }
-
-        // ---- Tabs with a sliding accent indicator sitting on the hairline ----
+        // ---- Tabs with a sliding accent underline ----
         ListView {
             id: tabList
             Layout.alignment: Qt.AlignHCenter
@@ -367,7 +345,7 @@ FocusScope {
             visible: !panel.pageOpen && panel.tabs.length > 1
             orientation: ListView.Horizontal
             spacing: Kirigami.Units.smallSpacing
-            // Only clip when the tabs overflow, so the indicator can sit on the hairline above
+            // Only clip when the tabs overflow
             clip: interactive
             interactive: contentWidth > width
             boundsBehavior: Flickable.StopAtBounds
@@ -382,8 +360,8 @@ FocusScope {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.margins: Kirigami.Units.largeSpacing
-                    // Centred on the 1px hairline directly above the tab row
-                    y: -2
+                    // Under the tab's label
+                    anchors.bottom: parent.bottom
                     height: 3
                     radius: 1.5
                     color: root.accentColor
