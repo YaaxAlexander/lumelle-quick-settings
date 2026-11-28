@@ -188,11 +188,15 @@ FocusScope {
     // changes the tile columns and so the height: with a fixed preferred width the popup
     // jumped back to it mid-drag. Following the real width keeps that resize where it is.
     // Assigned, not bound to width, and only from the shown popup, so a size from before it
-    // is laid out never counts; a width Plasma restores from its saved config is followed too.
+    // is laid out never counts.
+    // The parent is the popup's main item in the shell's CompactApplet.qml. On a side panel it
+    // asks for our preferred width plus extraWidth, 1 px for the line between panel and popup,
+    // also when a floating panel has no such line and we get that pixel too. Taking our own
+    // width there would add it back on every round, until the popup reached its maximum.
     property real chosenWidth: Kirigami.Units.gridUnit * 25.5
     onWidthChanged: {
-        if (width > 0 && Window.window && Window.window.visible) {
-            chosenWidth = Math.max(Layout.minimumWidth, Math.min(Layout.maximumWidth, width));
+        if (width > 0 && parent && Window.window && Window.window.visible) {
+            chosenWidth = Math.max(Layout.minimumWidth, Math.min(Layout.maximumWidth, parent.width - (parent.extraWidth ?? 0)));
         }
     }
     Layout.preferredHeight: column.implicitHeight
