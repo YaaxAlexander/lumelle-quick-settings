@@ -70,6 +70,18 @@ PlasmoidItem {
     // DarkModeControl reads the result back, so the others don't keep the old state
     signal darkModeApplied()
 
+    // Applying takes a moment, so the read-back waits. The delay lives here, not in the
+    // DarkModeControl that switched: leaving the Display page destroys that one.
+    function scheduleDarkModeRead() {
+        darkModeReadDelay.restart();
+    }
+
+    Timer {
+        id: darkModeReadDelay
+        interval: 1500
+        onTriggered: root.darkModeApplied()
+    }
+
     // Night Light, shared by its tile and page. Loaded on its own, so a missing Plasma
     // component only hides the Night Light tile.
     readonly property var nightLight: nightLightLoader.status === Loader.Ready ? nightLightLoader.item : null

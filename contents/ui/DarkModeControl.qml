@@ -78,7 +78,7 @@ Item {
             }
             root.run("sh -c " + quoted(command));
         }
-        refreshDelay.restart();
+        root.scheduleDarkModeRead();
     }
 
     P5Support.DataSource {
@@ -112,14 +112,6 @@ Item {
         reader.connectSource(readCommand + " # " + Date.now());
     }
 
-    // Applying takes a moment; read the result back afterwards so the switch follows, here
-    // and in any other DarkModeControl (the tile and the Display page can both be loaded)
-    Timer {
-        id: refreshDelay
-        interval: 1500
-        onTriggered: root.darkModeApplied()
-    }
-
     Connections {
         target: root
         function onExpandedChanged() {
@@ -127,6 +119,8 @@ Item {
                 control.refresh();
             }
         }
+        // After a switch from here or from another DarkModeControl (the tile and the Display
+        // page can both be loaded)
         function onDarkModeApplied() {
             control.refresh();
         }
