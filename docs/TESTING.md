@@ -5,13 +5,13 @@ There's no automated test for a plasmoid, so this is the list to walk through af
 Keep a log open while testing; anything wrong in the QML shows up here:
 
 ```bash
-journalctl --user -f | grep -i -E "laetum|qml"
+journalctl --user -f | grep -i -E "lumelle|qml"
 ```
 
-Quicker, without touching your panel:
+Quicker, without touching your panel (from the package root):
 
 ```bash
-plasmoidviewer -a local.laetum.controlcenter -l bottomedge -f horizontal
+plasmoidviewer -a . -l topedge -f horizontal
 ```
 
 ## Panel button
@@ -23,24 +23,30 @@ plasmoidviewer -a local.laetum.controlcenter -l bottomedge -f horizontal
 
 ## Header
 
-- [ ] Laptop: percentage inside the ring, plugged in/charging state and time left next to it; desktop: no ring, just the buttons on the right
-- [ ] Header shows CPU: CPU usage in the ring, "RAM x of y" below; GPU: GPU usage, "VRAM x of y" with the card's own total (not the RAM's); switching between them while the popup is open updates right away; Nothing: just the buttons
-- [ ] Header height Thin: about half the height; the ring, both lines of text (also "Plugged in, not charging" with "100%") and the buttons fit, also with Large buttons and on a page (Back, title, status, switch)
+- [ ] Laptop: a battery pill on the left with the icon and percentage; its tooltip shows the plugged in/charging state and the time left; desktop: no battery pill
+- [ ] Keyboard layout pill next to it shows the current layout; clicking opens the layout list and picking one switches it; the wheel cycles layouts; the tooltip shows the layout's full name; hidden without keyboard layouts
+- [ ] There's no CPU/GPU option any more, in the header or in the settings
+- [ ] Round buttons on the right: screenshot, System Settings, Power
+- [ ] Screenshot button: click closes the popup and starts Spectacle's region selection; right-click and press and hold open the menu with the other modes, which work
+- [ ] The System Settings button opens System Settings, Power opens the session menu
+- [ ] Header height Thin: about half the height; the pills and the buttons fit, also with Large buttons and on a page (Back, title, status, switch)
+- [ ] Opening and closing a page doesn't change the header's height, with Default and Thin height and with Default and Large buttons
 - [ ] Header buttons: Default and Large; a setting saved as the old Small shows as Default
 - [ ] About page: the website links to GitHub, "Report an issue" to the GitHub issues
-- [ ] The sliders button opens System Settings, Power opens the session menu
 
 ## Controls tab
 
+- [ ] Sliders on top (volume, microphone, brightness), then the tiles as pills in two columns
+- [ ] On each tile, clicking the main part toggles and the › segment opens its options; each does only its own action
 - [ ] Every tile toggles the real setting, and the matching tray applet shows the same state
 - [ ] Wi-Fi off in airplane mode: the tile can't be toggled but its › still works
 - [ ] Do Not Disturb toggles and shows Plasma's OSD
 - [ ] Power Mode opens a menu with the available profiles
-- [ ] Tile labels fit on one line, and the › arrows line up with the tile icons
+- [ ] Tile titles and statuses fit on one line (or elide), and the › segment stays clear of the text
 - [ ] Dark Mode switches light ↔ dark and back to the original scheme or theme
 - [ ] Clipboard shows the item count; its page lists the history, clicking an entry copies it, Clear history empties it
 - [ ] KDE Connect tile shows the phone's name and battery (when the phone sends it); its page: battery, ring / browse / send files / send clipboard work, files dropped on a device are sent; the remote keyboard field appears while the phone asks for it; phone notifications can be dismissed and replied to
-- [ ] Screenshot: click closes the popup and starts Spectacle's region selection; › menu modes work
+- [ ] Screenshot (not in the default tile list; switch it on in the settings): click closes the popup and starts Spectacle's region selection; › menu modes work
 - [ ] Night Light: click pauses and resumes; › page: Pause for an hour / until tomorrow morning show the time on the tile and resume by themselves, Resume now works, the temperature slider shows the colour while dragging and is kept after release, the header switch turns Night Light off and on
 - [ ] VPN: without VPNs the tile says Not set up and › shows Add a VPN…; with one VPN a click connects and disconnects it; with several, › lists them and clicking one toggles it; with a VPN that only carries IPv4 on a network with IPv6, the page shows the IPv6 warning
 - [ ] Custom tiles: without commands they say Not set up and a click opens the settings; with ON and OFF commands a click runs them and the tile shows On / Off; with a status command the tile follows it (also after changing the state outside); with only an ON command the tile is a button
@@ -48,10 +54,12 @@ plasmoidviewer -a local.laetum.controlcenter -l bottomedge -f horizontal
 - [ ] Color Picker: clicking closes the popup and shows KWin's picker; the hex code is copied and appears on the tile and in the › page; Esc cancels
 - [ ] Tiles for missing hardware are hidden
 - [ ] Volume slider, mute button and the number stay in sync with the tray's volume
+- [ ] Microphone slider, mute button and the number follow the default input device and stay in sync with the Microphone tile and the tray; › opens the Sound page; the row is hidden without an input device and with the sliders switched off
 - [ ] Brightness slider appears on a laptop or with a DDC/CI monitor
-- [ ] Media card appears while something plays; buttons and progress work; clicking the card raises the player
+- [ ] Media card is off by default; once switched on in the settings it appears while something plays; buttons and progress work; clicking the card raises the player
 - [ ] Removable devices card appears with a USB stick plugged in; clicking opens it (mounting first); eject unmounts and powers it off, or says it's in use
 - [ ] Print queue card appears while printing; cancel removes the job
+- [ ] The popup's height follows the Controls tab: hiding tiles, the sliders or a card makes it shorter, with no empty space below
 
 ## Notifications tab
 
@@ -70,7 +78,8 @@ plasmoidviewer -a local.laetum.controlcenter -l bottomedge -f horizontal
 - [ ] Bluetooth ›: paired devices; clicking connects/disconnects; Pair device… opens the wizard
 - [ ] Microphone › and volume ›: Sound page; clicking a device makes it the default; apps playing sound are listed under Apps (with a note when none is playing) with their own slider, and clicking an app's icon mutes it
 - [ ] The switch in a page's header turns Wi-Fi / Bluetooth on and off
-- [ ] Pages slide in from the right and back out; Back and Esc return to the tabs; the popup keeps the same height
+- [ ] Pages slide in from the right and back out; Back and Esc return to the tabs; opening a page doesn't change the popup's height
+- [ ] With few tiles (a short Controls tab), pages still have room (at least about 12 grid units); lists scroll inside the page, and Colors, Hotspot and Night Light scroll as a whole when they don't fit
 
 ## Settings
 
