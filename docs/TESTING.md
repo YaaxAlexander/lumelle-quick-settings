@@ -46,11 +46,11 @@ plasmoidviewer -a . -l topedge -f horizontal
 - [ ] Do Not Disturb toggles and shows Plasma's OSD
 - [ ] Power Mode opens a menu with the available profiles
 - [ ] Tile titles and statuses fit on one line (or elide), and the › segment stays clear of the text
-- [ ] Dark Mode switches light ↔ dark and back to the original scheme or theme
+- [ ] Dark Mode (not in the default tile list; switch it on in the settings) switches light ↔ dark and back to the original scheme or theme
 - [ ] Clipboard shows the item count; its page lists the history, clicking an entry copies it, Clear history empties it
 - [ ] KDE Connect tile shows the phone's name and battery (when the phone sends it); its page: battery, ring / browse / send files / send clipboard work, files dropped on a device are sent; the remote keyboard field appears while the phone asks for it; phone notifications can be dismissed and replied to
 - [ ] Screenshot (not in the default tile list; switch it on in the settings): click closes the popup and starts Spectacle's region selection; › menu modes work
-- [ ] Night Light: click pauses and resumes; › page: Pause for an hour / until tomorrow morning show the time on the tile and resume by themselves, Resume now works, the temperature slider shows the colour while dragging and is kept after release, the header switch turns Night Light off and on
+- [ ] Night Light (not in the default tile list; switch it on in the settings): click pauses and resumes; › page: Pause for an hour / until tomorrow morning show the time on the tile and resume by themselves, Resume now works, the temperature slider shows the colour while dragging and is kept after release, the header switch turns Night Light off and on
 - [ ] VPN: without VPNs the tile says Not set up and › shows Add a VPN…; with one VPN a click connects and disconnects it; with several, › lists them and clicking one toggles it; with a VPN that only carries IPv4 on a network with IPv6, the page shows the IPv6 warning
 - [ ] Custom tiles: without commands they say Not set up and a click opens the settings; with ON and OFF commands a click runs them and the tile shows On / Off; with a status command the tile follows it (also after changing the state outside); with only an ON command the tile is a button
 - [ ] Hotspot: tile starts and stops it; › page shows name and password, switch works, fields are locked while it runs; hidden without a capable Wi-Fi card
@@ -58,7 +58,8 @@ plasmoidviewer -a . -l topedge -f horizontal
 - [ ] Tiles for missing hardware are hidden
 - [ ] Volume slider, mute button and the number stay in sync with the tray's volume
 - [ ] Microphone slider, mute button and the number follow the default input device and stay in sync with the Microphone tile and the tray; › opens the Sound page; the row is hidden without an input device and with the sliders switched off
-- [ ] Brightness slider appears on a laptop or with a DDC/CI monitor
+- [ ] Brightness slider appears on a laptop or with a DDC/CI monitor; its › opens the Display page (with several screens, only the first slider has it)
+- [ ] Without adjustable brightness a Display row (icon, label, ›, no slider) takes its place and opens the same page; hidden with the sliders switched off
 - [ ] Media card is off by default; once switched on in the settings it appears while something plays; buttons and progress work; clicking the card raises the player
 - [ ] Removable devices card appears with a USB stick plugged in; clicking opens it (mounting first); eject unmounts and powers it off, or says it's in use
 - [ ] Print queue card appears while printing; cancel removes the job
@@ -79,10 +80,11 @@ plasmoidviewer -a . -l topedge -f horizontal
 
 - [ ] Wi-Fi ›: list of networks, connected one tinted; Disconnect works; a saved network connects; a new WPA network asks for the password inline; Esc in the field cancels
 - [ ] Bluetooth ›: paired devices; clicking connects/disconnects; Pair device… opens the wizard
+- [ ] Brightness › (or the Display row's ›): Display page; the Dark Mode switch and row do the same as the Dark Mode tile; the Night Light switch and row turn it on and off; Pause for an hour / until tomorrow morning, Resume now and the temperature slider work as on the Night Light page; without Night Light only Dark Mode shows
 - [ ] Microphone › and volume ›: Sound page; clicking a device makes it the default; apps playing sound are listed under Apps (with a note when none is playing) with their own slider, and clicking an app's icon mutes it
 - [ ] The switch in a page's header turns Wi-Fi / Bluetooth on and off
 - [ ] Pages slide in from the right and back out; Back and Esc return to the tabs; opening a page doesn't change the popup's height
-- [ ] With few tiles (a short Controls tab), pages still have room (at least about 12 grid units); lists scroll inside the page, and Colors, Hotspot and Night Light scroll as a whole when they don't fit
+- [ ] With few tiles (a short Controls tab), pages still have room (at least about 12 grid units); lists scroll inside the page, and Colors, Display, Hotspot and Night Light scroll as a whole when they don't fit
 
 ## Settings
 
