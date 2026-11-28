@@ -56,6 +56,7 @@ ColumnLayout {
         delegate: RowLayout {
             id: row
 
+            required property int index
             required property string displayName
             required property string label
             required property int brightness
@@ -102,15 +103,24 @@ ColumnLayout {
                 }
             }
 
-            // Invisible twin of the volume row's chevron, so both sliders are the same length
+            // The Display page (Dark Mode, Night Light) is the same for every screen, so only
+            // the first row has the ›; the others keep an invisible twin, so all the sliders
+            // stay the same length as the volume one
             PC3.ToolButton {
+                readonly property bool shown: row.index === 0
                 icon.name: "go-next-symbolic"
                 icon.width: Kirigami.Units.iconSizes.small
                 icon.height: Kirigami.Units.iconSizes.small
                 display: PC3.AbstractButton.IconOnly
-                opacity: 0
-                enabled: false
-                Accessible.ignored: true
+                text: i18n("Dark Mode and Night Light")
+                opacity: shown ? 1 : 0
+                enabled: shown
+                Accessible.ignored: !shown
+                onClicked: root.pageRequested("display")
+
+                PC3.ToolTip.text: text
+                PC3.ToolTip.visible: hovered
+                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
             }
         }
     }

@@ -54,6 +54,7 @@ FocusScope {
         "wifi": "pages/WifiPage.qml",
         "bluetooth": "pages/BluetoothPage.qml",
         "audio": "pages/AudioPage.qml",
+        "display": "pages/DisplayPage.qml",
         "clipboard": "pages/ClipboardPage.qml",
         "colors": "pages/ColorsPage.qml",
         "kdeconnect": "pages/KdeConnectPage.qml",
@@ -66,6 +67,7 @@ FocusScope {
         "wifi": "kcm_networkmanagement",
         "bluetooth": "kcm_bluetooth",
         "audio": "kcm_pulseaudio",
+        "display": "kcm_kscreen",
         "clipboard": "",
         "colors": "",
         "kdeconnect": "",
@@ -169,7 +171,7 @@ FocusScope {
     readonly property real bodyHeight: Math.max(controlsLoader.implicitHeight, Kirigami.Units.gridUnit * 12)
     // Pages laid out at a fixed height, without a list that scrolls on its own: these scroll
     // as a whole when taller than the body
-    readonly property var unscrolledPages: ["colors", "hotspot", "nightlight"]
+    readonly property var unscrolledPages: ["colors", "display", "hotspot", "nightlight"]
 
     // The width can be dragged from the popup's edge; no maximum on purpose, that is what keeps
     // it resizable. The minimum keeps two tile columns readable: about 9.5 grid units per pill,

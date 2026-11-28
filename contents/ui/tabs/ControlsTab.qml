@@ -43,7 +43,7 @@ Item {
         ColumnLayout {
             Layout.fillWidth: true
             spacing: Kirigami.Units.largeSpacing
-            visible: Plasmoid.configuration.showSliders && (volumeRow.shown || microphoneRow.shown || brightnessRows.shown)
+            visible: Plasmoid.configuration.showSliders && (volumeRow.shown || microphoneRow.shown || brightnessRows.shown || displayRow.shown)
 
             Loader {
                 id: volumeRow
@@ -68,6 +68,17 @@ Item {
                 visible: shown
                 active: Plasmoid.configuration.showSliders
                 source: "../rows/BrightnessRows.qml"
+            }
+            // Without adjustable brightness: just the way to the Display page
+            Loader {
+                id: displayRow
+                // item goes null before status leaves Ready when brightness turns up and this
+                // row is unloaded
+                readonly property bool shown: status === Loader.Ready && item !== null && item.available
+                Layout.fillWidth: true
+                visible: shown
+                active: Plasmoid.configuration.showSliders && !brightnessRows.shown
+                source: "../rows/DisplayRow.qml"
             }
         }
 
