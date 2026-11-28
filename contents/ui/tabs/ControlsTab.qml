@@ -43,7 +43,7 @@ Item {
         ColumnLayout {
             Layout.fillWidth: true
             spacing: Kirigami.Units.largeSpacing
-            visible: Plasmoid.configuration.showSliders && (volumeRow.shown || brightnessRows.shown)
+            visible: Plasmoid.configuration.showSliders && (volumeRow.shown || microphoneRow.shown || brightnessRows.shown)
 
             Loader {
                 id: volumeRow
@@ -52,6 +52,14 @@ Item {
                 visible: shown
                 active: Plasmoid.configuration.showSliders
                 source: "../rows/VolumeRow.qml"
+            }
+            Loader {
+                id: microphoneRow
+                readonly property bool shown: status === Loader.Ready && item.available
+                Layout.fillWidth: true
+                visible: shown
+                active: Plasmoid.configuration.showSliders
+                source: "../rows/MicrophoneRow.qml"
             }
             Loader {
                 id: brightnessRows

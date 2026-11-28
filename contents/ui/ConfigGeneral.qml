@@ -249,7 +249,7 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: slidersCheck
             Kirigami.FormData.label: i18n("Show:")
-            text: i18n("Volume and brightness sliders")
+            text: i18n("Volume, microphone and brightness sliders")
         }
         QQC2.CheckBox {
             id: mediaCheck
