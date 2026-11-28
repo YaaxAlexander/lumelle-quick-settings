@@ -173,11 +173,14 @@ FocusScope {
     // as a whole when taller than the body
     readonly property var unscrolledPages: ["colors", "display", "hotspot", "nightlight"]
 
-    // The width can be dragged from the popup's edge; no maximum on purpose, that is what keeps
-    // it resizable. The minimum keeps two tile columns readable: about 9.5 grid units per pill,
-    // room for the icon, a short title and the › segment. The height follows the content only.
+    // The width can be dragged from the popup's edge (minimum and maximum differ); the height
+    // follows the content only. The minimum keeps two tile columns readable: about 9.5 grid
+    // units per pill, room for the icon, a short title and the › segment. Without a maximum,
+    // dragging to the far edge made the popup jump back to its minimum width; 47 grid units
+    // leave a 45-unit tab, room for four 11-unit columns, past which tiles only stretch.
     Layout.preferredWidth: Kirigami.Units.gridUnit * 25.5
     Layout.minimumWidth: Kirigami.Units.gridUnit * 22
+    Layout.maximumWidth: Kirigami.Units.gridUnit * 47
     Layout.preferredHeight: column.implicitHeight
     Layout.minimumHeight: column.implicitHeight
     Layout.maximumHeight: column.implicitHeight

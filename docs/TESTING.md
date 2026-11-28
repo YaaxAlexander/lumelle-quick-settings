@@ -38,7 +38,7 @@ plasmoidviewer -a . -l topedge -f horizontal
 ## Controls tab
 
 - [ ] Sliders on top (volume, microphone, brightness), then the tiles as pills in two columns at the default width
-- [ ] Dragging the popup's side edge changes its width (not below the minimum, where tile titles still fit); the tiles reflow to three columns or more as it widens, and the height still follows the content and can't be dragged
+- [ ] Dragging the popup's side edge changes its width (not below the minimum, where tile titles still fit); the tiles reflow to three and then four columns as it widens; dragging to the far edge stops at the maximum (about 47 grid units) and stays there, without jumping back to the minimum; the height still follows the content and can't be dragged
 - [ ] After closing and reopening the popup (and after `plasmashell --replace`), the dragged width is kept and the height still fits the content
 - [ ] On each tile, clicking the main part toggles and the › segment opens its options; each does only its own action
 - [ ] Every tile toggles the real setting, and the matching tray applet shows the same state
