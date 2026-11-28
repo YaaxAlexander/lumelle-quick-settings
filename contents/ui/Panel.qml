@@ -164,9 +164,14 @@ FocusScope {
         }
     }
 
-    // Stays the height of the Controls tab (but never too short for a page), so the popup
-    // doesn't jump when switching tabs or opening a page
-    readonly property real bodyHeight: Math.max(controlsLoader.implicitHeight, Kirigami.Units.gridUnit * 16)
+    // Follows the Controls tab, which shrinks when tiles or rows are hidden, so the popup
+    // doesn't jump when switching tabs or opening a page. Pages scroll within this height.
+    // The floor keeps a page usable under a very short Controls tab: room for a page's
+    // fixed rows plus a few list entries.
+    readonly property real bodyHeight: Math.max(controlsLoader.implicitHeight, Kirigami.Units.gridUnit * 12)
+    // Pages laid out at a fixed height, without a list that scrolls on its own: these scroll
+    // as a whole when taller than the body
+    readonly property var unscrolledPages: ["colors", "hotspot", "nightlight"]
 
     Layout.preferredWidth: Kirigami.Units.gridUnit * 25.5
     Layout.minimumWidth: Layout.preferredWidth
@@ -472,15 +477,29 @@ FocusScope {
                 }
             }
 
-            Loader {
-                id: pageLoader
+            Flickable {
+                id: pageFlick
                 width: body.width
                 height: body.height
                 x: (1 - panel.slide) * body.travel
                 opacity: panel.slide
                 // Visible from the start of the slide, so the page can take keyboard focus
                 visible: panel.slide > 0 || panel.pageOpen
-                source: panel.loadedPage !== "" ? (panel.pageFiles[panel.loadedPage] ?? "") : ""
+                contentWidth: width
+                contentHeight: Math.max(height, panel.unscrolledPages.includes(panel.loadedPage) && pageLoader.item
+                    ? pageLoader.item.implicitHeight : 0)
+                interactive: contentHeight > height
+                clip: interactive
+                boundsBehavior: Flickable.StopAtBounds
+                PC3.ScrollBar.vertical: PC3.ScrollBar {}
+
+                Loader {
+                    id: pageLoader
+                    width: pageFlick.width
+                    height: pageFlick.contentHeight
+                    source: panel.loadedPage !== "" ? (panel.pageFiles[panel.loadedPage] ?? "") : ""
+                    onLoaded: pageFlick.contentY = 0
+                }
             }
         }
 
