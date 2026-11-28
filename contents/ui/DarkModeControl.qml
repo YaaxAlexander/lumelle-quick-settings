@@ -95,11 +95,12 @@ Item {
         reader.connectSource(readCommand + " # " + Date.now());
     }
 
-    // Applying takes a moment; read the result back afterwards so the switch follows
+    // Applying takes a moment; read the result back afterwards so the switch follows, here
+    // and in any other DarkModeControl (the tile and the Display page can both be loaded)
     Timer {
         id: refreshDelay
         interval: 1500
-        onTriggered: control.refresh()
+        onTriggered: root.darkModeApplied()
     }
 
     Connections {
@@ -108,6 +109,9 @@ Item {
             if (root.expanded) {
                 control.refresh();
             }
+        }
+        function onDarkModeApplied() {
+            control.refresh();
         }
     }
 

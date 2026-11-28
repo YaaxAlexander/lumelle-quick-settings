@@ -66,6 +66,10 @@ PlasmoidItem {
     // Tiles ask the popup to slide in one of the pages in pages/ ("wifi", "bluetooth", "audio", ...)
     signal pageRequested(string page)
 
+    // A Dark Mode switch (tile or Display page) has applied light or dark: every
+    // DarkModeControl reads the result back, so the others don't keep the old state
+    signal darkModeApplied()
+
     // Night Light, shared by its tile and page. Loaded on its own, so a missing Plasma
     // component only hides the Night Light tile.
     readonly property var nightLight: nightLightLoader.status === Loader.Ready ? nightLightLoader.item : null
