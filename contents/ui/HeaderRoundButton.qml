@@ -25,6 +25,14 @@ PC3.RoundButton {
     topPadding: sidePadding
     bottomPadding: sidePadding
 
+    // RoundButton's own content fixes the icon at smallMedium and ignores icon.width, so the
+    // Large header buttons wouldn't grow. The icon alone, at the header's size.
+    contentItem: Kirigami.Icon {
+        implicitWidth: button.iconSize
+        implicitHeight: button.iconSize
+        source: button.icon.name
+    }
+
     PC3.ToolTip.text: tooltip
     PC3.ToolTip.visible: hovered
     PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
