@@ -29,7 +29,7 @@
       <default>true</default>
     </entry>
     <entry name="showMedia" type="Bool">
-      <default>true</default>
+      <default>false</default>
     </entry>
     <entry name="showDevices" type="Bool">
       <default>true</default>
