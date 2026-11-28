@@ -5,7 +5,7 @@ import ".."
 Tile {
     id: tile
 
-    checked: darkMode.isDark
+    checked: darkMode.shownDark
     iconName: checked ? "weather-clear-night-symbolic" : "contrast-symbolic"
     label: i18n("Dark Mode")
     status: checked ? i18n("On") : i18n("Off")

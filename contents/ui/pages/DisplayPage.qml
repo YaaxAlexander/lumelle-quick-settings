@@ -35,18 +35,18 @@ ColumnLayout {
 
         ListRow {
             Layout.fillWidth: true
-            iconName: darkMode.isDark ? "weather-clear-night-symbolic" : "contrast-symbolic"
+            iconName: darkMode.shownDark ? "weather-clear-night-symbolic" : "contrast-symbolic"
             title: i18n("Dark Mode")
-            subtitle: darkMode.isDark ? i18n("On") : i18n("Off")
+            subtitle: darkMode.shownDark ? i18n("On") : i18n("Off")
             onClicked: darkMode.toggle()
 
             PC3.Switch {
-                checked: darkMode.isDark
+                checked: darkMode.shownDark
                 Accessible.name: i18n("Dark Mode")
                 onToggled: {
                     darkMode.toggle();
-                    // Follow the real state, not the click
-                    checked = Qt.binding(() => darkMode.isDark);
+                    // Follow the control (the side asked for, then the real state), not the click
+                    checked = Qt.binding(() => darkMode.shownDark);
                 }
             }
         }

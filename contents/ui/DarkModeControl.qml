@@ -25,6 +25,12 @@ Item {
         return Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark;
     }
 
+    // What the tile and the switch show: the side just asked for, until the config is read
+    // back (or the read never comes), so they don't flip back while it applies. toggle()
+    // still goes by isDark, what is really applied.
+    property var pendingDark: undefined
+    readonly property bool shownDark: pendingDark ?? isDark
+
     readonly property string readCommand: "sh -c '"
         + "kreadconfig6 --group General --key ColorScheme; "
         + "kreadconfig6 --file plasmarc --group Theme --key name; "
@@ -39,6 +45,8 @@ Item {
 
     function toggle() {
         const toLight = isDark;
+        pendingDark = !toLight;
+        pendingTimeout.restart();
         if (useLookAndFeel) {
             root.run("plasma-apply-lookandfeel -a " + quoted(toLight ? current.lightLookAndFeel : current.darkLookAndFeel));
         } else {
@@ -87,8 +95,17 @@ Item {
                 "lightLookAndFeel": lines[4] || "",
                 "darkLookAndFeel": lines[5] || ""
             };
+            control.pendingDark = undefined;
+            pendingTimeout.stop();
             disconnectSource(source);
         }
+    }
+
+    // Well past the read-back delay: if no read arrives, show the real state again
+    Timer {
+        id: pendingTimeout
+        interval: 6000
+        onTriggered: control.pendingDark = undefined
     }
 
     function refresh() {
