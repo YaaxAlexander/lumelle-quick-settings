@@ -25,9 +25,9 @@ Item {
         return Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark;
     }
 
-    // What the tile and the switch show: the side just asked for, until the config is read
-    // back (or the read never comes), so they don't flip back while it applies. toggle()
-    // still goes by isDark, what is really applied.
+    // What the tile and the switch show: the side just asked for, until a read-back has that
+    // side, the 6 s timeout passes or the popup closes, so they don't flip back while it
+    // applies. toggle() still goes by isDark, what is really applied.
     property var pendingDark: undefined
     readonly property bool shownDark: pendingDark ?? isDark
 
@@ -95,17 +95,25 @@ Item {
                 "lightLookAndFeel": lines[4] || "",
                 "darkLookAndFeel": lines[5] || ""
             };
-            control.pendingDark = undefined;
-            pendingTimeout.stop();
+            // Only once the switch shows up: a read that comes before the theme has finished
+            // applying still has the old side, and the switch would jump back
+            if (control.pendingDark === control.isDark) {
+                control.pendingDark = undefined;
+                pendingTimeout.stop();
+            }
             disconnectSource(source);
         }
     }
 
-    // Well past the read-back delay: if no read arrives, show the real state again
+    // Well past the read-back delay: if no read has shown the switch, show the real state
+    // again and read once more, here and in any other DarkModeControl
     Timer {
         id: pendingTimeout
         interval: 6000
-        onTriggered: control.pendingDark = undefined
+        onTriggered: {
+            control.pendingDark = undefined;
+            root.darkModeApplied();
+        }
     }
 
     function refresh() {
