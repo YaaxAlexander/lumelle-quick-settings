@@ -177,12 +177,24 @@ FocusScope {
 
     // The width can be dragged from the popup's edge (minimum and maximum differ); the height
     // follows the content only. The minimum keeps two tile columns readable: about 9.5 grid
-    // units per pill, room for the icon, a short title and the › segment. Without a maximum,
-    // dragging to the far edge made the popup jump back to its minimum width; 47 grid units
-    // leave a 45-unit tab, room for four 11-unit columns, past which tiles only stretch.
-    Layout.preferredWidth: Kirigami.Units.gridUnit * 25.5
+    // units per pill, room for the icon, a short title and the › segment. The maximum, 47 grid
+    // units, leaves a 45-unit tab, room for four 11-unit columns, past which tiles only stretch.
+    Layout.preferredWidth: chosenWidth
     Layout.minimumWidth: Kirigami.Units.gridUnit * 22
     Layout.maximumWidth: Kirigami.Units.gridUnit * 47
+
+    // The width the user dragged to. Plasma's popup resizes itself to Layout.preferredWidth
+    // whenever the preferred or implicit size changes (AppletPopup::updateSize), and dragging
+    // changes the tile columns and so the height: with a fixed preferred width the popup
+    // jumped back to it mid-drag. Following the real width keeps that resize where it is.
+    // Assigned, not bound to width, and only from the shown popup, so a size from before it
+    // is laid out never counts; a width Plasma restores from its saved config is followed too.
+    property real chosenWidth: Kirigami.Units.gridUnit * 25.5
+    onWidthChanged: {
+        if (width > 0 && Window.window && Window.window.visible) {
+            chosenWidth = Math.max(Layout.minimumWidth, Math.min(Layout.maximumWidth, width));
+        }
+    }
     Layout.preferredHeight: column.implicitHeight
     Layout.minimumHeight: column.implicitHeight
     Layout.maximumHeight: column.implicitHeight
