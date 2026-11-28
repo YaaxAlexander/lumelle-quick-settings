@@ -6,7 +6,8 @@ import org.kde.plasma.components as PC3
 import org.kde.kirigami as Kirigami
 
 // One quick-settings tile. The files in tiles/ wrap this with a Plasma backend.
-// Click the tile to toggle; the optional chevron opens more options.
+// A pill, as in Quick Settings' QuickTile: [icon  Title / status | ›]. The main part toggles;
+// the optional › is a separate segment with its own hit area that opens more options.
 Item {
     id: tile
 
@@ -29,7 +30,7 @@ Item {
     readonly property color fg: checked ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
     readonly property alias detailsButton: more
 
-    implicitHeight: Kirigami.Units.gridUnit * 4.8
+    implicitHeight: Kirigami.Units.gridUnit * 3
 
     Item {
         id: body
@@ -47,40 +48,42 @@ Item {
         Rectangle {
             id: background
             anchors.fill: parent
-            radius: Kirigami.Units.cornerRadius * 1.5
-            color: tile.checked ? tile.accent : Qt.alpha(Kirigami.Theme.textColor, main.hovered || more.hovered ? 0.11 : 0.06)
+            radius: height / 2
+            color: tile.checked ? tile.accent : Qt.alpha(Kirigami.Theme.textColor, 0.06)
             border.width: tile.checked ? 0 : 1
             border.color: Qt.alpha(Kirigami.Theme.textColor, 0.12)
             Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
-
-            // A light wash over the accent fill on hover
-            Rectangle {
-                anchors.fill: parent
-                radius: parent.radius
-                color: "white"
-                opacity: tile.checked && (main.hovered || more.hovered) ? 0.08 : 0
-                Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
-            }
-
-            // Keyboard focus ring
-            Rectangle {
-                anchors.fill: parent
-                anchors.margins: -3
-                radius: parent.radius + 3
-                color: "transparent"
-                border.width: 2
-                border.color: tile.accent
-                visible: main.visualFocus
-            }
         }
 
         T.AbstractButton {
             id: main
-            anchors.fill: parent
-            padding: Math.round(Kirigami.Units.largeSpacing * 1.5)
-            horizontalPadding: Math.round(Kirigami.Units.largeSpacing * 1.25)
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.right: tile.hasDetails ? more.left : parent.right
+            leftPadding: Kirigami.Units.largeSpacing * 2
+            rightPadding: Kirigami.Units.smallSpacing
             hoverEnabled: true
-            background: null
+            background: Item {
+                // Hover and press wash, limited to the main part so the › segment reads apart
+                Rectangle {
+                    anchors.fill: parent
+                    radius: height / 2
+                    color: tile.fg
+                    opacity: main.pressed ? 0.16 : (main.hovered ? 0.08 : 0)
+                    Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                }
+                // Keyboard focus ring
+                Rectangle {
+                    anchors.fill: parent
+                    anchors.margins: -3
+                    radius: height / 2
+                    color: "transparent"
+                    border.width: 2
+                    border.color: tile.checked ? tile.fg : tile.accent
+                    visible: main.visualFocus
+                }
+            }
             enabled: tile.toggleEnabled
             opacity: enabled ? 1 : 0.5
 
@@ -96,8 +99,8 @@ Item {
             PC3.ToolTip.visible: hovered && tile.fullLabel !== tile.label
             PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
 
-            contentItem: ColumnLayout {
-                spacing: 0
+            contentItem: RowLayout {
+                spacing: Kirigami.Units.largeSpacing
 
                 Kirigami.Icon {
                     Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
@@ -107,28 +110,29 @@ Item {
                     isMask: true
                 }
 
-                Item {
-                    Layout.fillHeight: true
-                }
-
-                PC3.Label {
+                ColumnLayout {
                     Layout.fillWidth: true
-                    text: tile.label
-                    color: tile.fg
-                    font.weight: Font.DemiBold
-                    elide: Text.ElideRight
-                    textFormat: Text.PlainText
-                }
+                    spacing: 0
 
-                PC3.Label {
-                    Layout.fillWidth: true
-                    visible: text !== ""
-                    text: tile.status
-                    color: tile.fg
-                    opacity: tile.checked ? 0.86 : 0.7
-                    font: Kirigami.Theme.smallFont
-                    elide: Text.ElideRight
-                    textFormat: Text.PlainText
+                    PC3.Label {
+                        Layout.fillWidth: true
+                        text: tile.label
+                        color: tile.fg
+                        font.weight: Font.Bold
+                        elide: Text.ElideRight
+                        textFormat: Text.PlainText
+                    }
+
+                    PC3.Label {
+                        Layout.fillWidth: true
+                        visible: text !== ""
+                        text: tile.status
+                        color: tile.fg
+                        opacity: tile.checked ? 0.86 : 0.7
+                        font: Kirigami.Theme.smallFont
+                        elide: Text.ElideRight
+                        textFormat: Text.PlainText
+                    }
                 }
             }
         }
@@ -136,13 +140,10 @@ Item {
         T.AbstractButton {
             id: more
             visible: tile.hasDetails
-            // Vertically centred on the tile's icon, with the arrow glyph on the content's right edge
-            anchors.top: parent.top
             anchors.right: parent.right
-            anchors.topMargin: Math.round(main.topPadding + Kirigami.Units.iconSizes.smallMedium / 2 - height / 2)
-            anchors.rightMargin: Math.round(main.rightPadding - (width - Kirigami.Units.iconSizes.small) / 2)
-            width: Kirigami.Units.gridUnit * 1.6
-            height: width
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: Kirigami.Units.gridUnit * 2.5
             hoverEnabled: true
 
             Accessible.role: Accessible.Button
@@ -150,13 +151,13 @@ Item {
 
             onClicked: tile.detailsRequested()
 
+            // Always tinted, so the segment stays visible as its own button
             background: Rectangle {
-                radius: Kirigami.Units.cornerRadius
-                color: Qt.alpha(tile.fg, more.pressed ? 0.22 : 0.14)
-                opacity: more.hovered || more.visualFocus ? 1 : 0
+                radius: height / 2
+                color: Qt.alpha(tile.fg, more.pressed ? 0.25 : (more.hovered ? 0.15 : 0.08))
                 border.width: more.visualFocus ? 2 : 0
                 border.color: tile.checked ? tile.fg : tile.accent
-                Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
             }
 
             contentItem: Item {
