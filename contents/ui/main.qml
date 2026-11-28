@@ -165,6 +165,9 @@ PlasmoidItem {
     onExpandedChanged: {
         if (root.expanded) {
             refreshAccent();
+        } else {
+            // Timers only run while the popup is open; reopening reads Dark Mode back anyway
+            darkModeReadDelay.stop();
         }
     }
 

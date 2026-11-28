@@ -117,6 +117,10 @@ Item {
         function onExpandedChanged() {
             if (root.expanded) {
                 control.refresh();
+            } else {
+                // Timers only run while the popup is open; the next open reads the real state
+                pendingTimeout.stop();
+                control.pendingDark = undefined;
             }
         }
         // After a switch from here or from another DarkModeControl (the tile and the Display
