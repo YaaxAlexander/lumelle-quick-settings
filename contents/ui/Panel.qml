@@ -193,8 +193,10 @@ FocusScope {
         Item {
             id: header
             Layout.fillWidth: true
-            // The same height on the home and page headers, so opening a page doesn't move things
-            readonly property real contentHeight: panel.pageOpen ? pageHeader.implicitHeight : homeHeader.implicitHeight
+            // The same height on the home and page headers, so opening a page doesn't move things.
+            // The taller of the two: the home header's round buttons and the page header's Back
+            // button differ in height, and which one is taller depends on the size settings.
+            readonly property real contentHeight: Math.max(pageHeader.implicitHeight, homeHeader.implicitHeight)
             // Thin: about half the default, with just enough room around the buttons
             implicitHeight: panel.thinHeader
                 ? Math.max(Kirigami.Units.gridUnit * 1.5, contentHeight) + Kirigami.Units.smallSpacing * 2
