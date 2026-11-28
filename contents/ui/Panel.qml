@@ -203,6 +203,23 @@ FocusScope {
     Layout.minimumHeight: column.implicitHeight
     Layout.maximumHeight: column.implicitHeight
 
+    // While a side edge is dragged, every configure from KWin carries the height from the
+    // drag's start, even outside the limits, and AppletPopup only refits when the size hints
+    // change. After a column change that left a gap under the tiles, or cut them off.
+    // Minimum above maximum (content taller than the screen allows): no height satisfies
+    // both, and AppletPopup and this would keep undoing each other.
+    function fitHeight() {
+        const w = Window.window;
+        if (!w || !w.visible || w.minimumHeight > w.maximumHeight) {
+            return;
+        }
+        const h = Math.min(w.maximumHeight, Math.max(w.minimumHeight, w.height));
+        if (h !== w.height) {
+            w.height = h;
+        }
+    }
+    onHeightChanged: Qt.callLater(fitHeight)
+
     Sessions.SessionManagement {
         id: session
     }
