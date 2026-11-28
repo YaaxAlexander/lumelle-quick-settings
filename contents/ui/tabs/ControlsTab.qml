@@ -74,7 +74,11 @@ Item {
         GridLayout {
             id: grid
             Layout.fillWidth: true
-            columns: 2
+            // Two columns, more when the popup is dragged wider, as in Quick Settings. A pill
+            // needs about 11 grid units for its icon, title, status and › without eliding; at the
+            // default width the tab is 23.5 grid units wide, so that gives two columns.
+            // The width doesn't depend on the height, so the extra rows can't loop back.
+            columns: Math.max(2, Math.floor(controls.width / (Kirigami.Units.gridUnit * 11)))
             rowSpacing: Math.round(Kirigami.Units.largeSpacing * 1.25)
             columnSpacing: rowSpacing
 
@@ -88,7 +92,7 @@ Item {
                     visible: shown
                     source: controls.tileFiles[modelData] ? "../tiles/" + controls.tileFiles[modelData] : ""
                     Layout.fillWidth: true
-                    // Equal preferred widths + fillWidth = two equal columns
+                    // Equal preferred widths + fillWidth = equal columns
                     Layout.preferredWidth: Kirigami.Units.gridUnit
                     Layout.preferredHeight: Kirigami.Units.gridUnit * 3
                 }
