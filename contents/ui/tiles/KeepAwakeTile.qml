@@ -15,7 +15,7 @@ Tile {
         if (checked) {
             inhibition.uninhibit();
         } else {
-            inhibition.inhibit(i18n("Laetum Control Center is keeping the computer awake"));
+            inhibition.inhibit(i18n("Lumelle Quick Settings is keeping the computer awake"));
         }
     }
 

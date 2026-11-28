@@ -2,18 +2,19 @@
     "KPlugin": {
         "Authors": [
             {
+                "Name": "Yaax"
+            },
+            {
                 "Name": "pcmciakai"
             }
         ],
         "Category": "System Information",
-        "Description": "Quick settings, sliders and media controls in one popup, made to match Laetum Launcher",
+        "Description": "Quick settings and system tray in one popup for the top panel, forked from Laetum Control Center",
         "Icon": "preferences-system-symbolic",
-        "Id": "local.laetum.controlcenter",
+        "Id": "local.lumelle.quicksettings",
         "License": "GPL-3.0-or-later",
-        "Name": "Laetum Control Center",
-        "Version": "0.5.2",
-        "Website": "https://github.com/PcmciaKai/Laetum-Control-Center",
-        "BugReportUrl": "https://github.com/PcmciaKai/Laetum-Control-Center/issues"
+        "Name": "Lumelle Quick Settings",
+        "Version": "0.1.0"
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0"
