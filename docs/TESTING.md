@@ -38,8 +38,10 @@ plasmoidviewer -a . -l topedge -f horizontal
 ## Controls tab
 
 - [ ] Sliders on top (volume, microphone, brightness), then the tiles as pills in two columns at the default width
-- [ ] Dragging the popup's side edge changes its width (not below the minimum, where tile titles still fit); the tiles reflow to three and then four columns as it widens; dragging to the far edge stops at the maximum (about 47 grid units) and stays there, without jumping back to the minimum; the height still follows the content and can't be dragged
-- [ ] After closing and reopening the popup (and after `plasmashell --replace`), the dragged width is kept and the height still fits the content
+- [ ] Dragging the popup's side edge changes its width (not below the minimum, where tile titles still fit); the tiles reflow to three and then four columns as it widens; dragging to the far edge stops at the maximum (about 47 grid units) and stays there, without jumping back to the minimum or the default; the height still follows the content and can't be dragged: while dragging and after letting go, widening leaves no gap under the tiles and narrowing doesn't cut them off
+- [ ] After closing and reopening the popup, the dragged width is kept and the height still fits the content
+- [ ] On the real panel only (plasmoidviewer adds a new applet on every start, so it never restores a saved size): after `plasmashell --replace` the dragged width is kept, the height fits the content, and dragging again leaves no gap and cuts nothing off
+- [ ] On a side panel, docked and floating, the popup opens at its default width and doesn't grow by itself
 - [ ] On each tile, clicking the main part toggles and the › segment opens its options; each does only its own action
 - [ ] Every tile toggles the real setting, and the matching tray applet shows the same state
 - [ ] Wi-Fi off in airplane mode: the tile can't be toggled but its › still works
