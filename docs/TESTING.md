@@ -21,6 +21,32 @@ plasmoidviewer -a . -l topedge -f horizontal
 - [ ] A bell appears while there are unread notifications and goes away after opening the Notifications tab; it is crossed out during Do Not Disturb
 - [ ] Hiding all indicators in the settings shows the panel icon instead
 
+## Tray
+
+What the viewer can show and what needs the real panel are listed apart. In `plasmoidviewer` the tray lists the apps of your session, but Lumelle runs in another process: Klipper is not kept alive there (on purpose, see `main.qml`), and the viewer's desktop containment gives the panel button only 48 px, so with many tray icons the row overflows it.
+
+In the viewer:
+
+- [ ] Tray apps show left of the indicators, in their own colours; passive apps don't
+- [ ] Hovering an icon: the applet's tooltip shows that app's title and description
+- [ ] Left click: the app's main action (a menu-only app opens its menu); the popup stays closed
+- [ ] Right click: the app's own menu, under the icon; submenus open, including ones the app fills on demand; check boxes and radio entries show their state; greyed-out entries can't be clicked; `_` mnemonics show underlined and a literal `__` as `_`
+- [ ] Middle click: the app's secondary action (if it has one)
+- [ ] Wheel over an icon: the app's scroll action (e.g. a player's volume); the system volume doesn't change. Wheel elsewhere on the button still changes the volume
+- [ ] Closing an app while its menu is open closes the menu; the panel keeps working
+- [ ] Starting and quitting an app with the popup closed adds and removes its icon; then the popup and the Tray page list the same apps, once each
+- [ ] Popup: one pill per tray app after the tiles, passive ones included; the main part does the left-click action and ≡ opens the menu; closing the popup closes a menu opened from it
+- [ ] The Tray row's › opens the Tray page: every app, passive and panel-hidden ones marked; a row click does the main action, ≡ opens the menu
+- [ ] With `hiddenPanelSni` set to an app's Id (no settings page yet; edit the applet's config), its icon leaves the panel and stays in the popup
+- [ ] An app asking for attention switches to its attention icon and shows in the panel
+
+Only in the real panel (Lumelle in plasmashell, without the stock System Tray):
+
+- [ ] An app's window comes to the front from its icon or a menu entry. Lumelle can't pass a Wayland activation token (QML can't request one), so an app may only flash in the task manager
+- [ ] After logging out and in, the same tray apps show
+- [ ] Klipper: copy two texts and get the first back from the Clipboard page; pick a colour and paste it; note whether the standalone Clipboard widget is on the panel
+- [ ] With the popup closed, Lumelle starts no processes and stays near 0 % CPU
+
 ## Header
 
 - [ ] The header has no band of its own: pills and buttons sit on the popup's background, lined up with the sliders and tiles; the same on a page (Back, title, status, switch)
