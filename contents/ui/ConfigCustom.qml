@@ -33,9 +33,10 @@ KCM.SimpleKCM {
     property string cfg_custom2StatusCommandDefault
 
     // The other settings and the ones Plasma adds: kept as they are (only the page on
-    // screen is saved)
-    property bool cfg_expanding
-    property int cfg_length
+    // screen is saved). expanding and length aren't in main.xml and may arrive as undefined
+    // or null, which a bool or int can't take (the page then fails to load): var
+    property var cfg_expanding
+    property var cfg_length
     property var cfg_icon
     property var cfg_iconDefault
     property var cfg_showNetworkIndicator
@@ -46,6 +47,8 @@ KCM.SimpleKCM {
     property var cfg_showBatteryIndicatorDefault
     property var cfg_showNotificationIndicator
     property var cfg_showNotificationIndicatorDefault
+    property var cfg_hiddenPanelSni
+    property var cfg_hiddenPanelSniDefault
     property var cfg_tiles
     property var cfg_tilesDefault
     property var cfg_showSliders

@@ -8,9 +8,12 @@ import org.kde.iconthemes as KIconThemes
 KCM.SimpleKCM {
     id: page
 
-    // Injected by Plasma 6.7 into every applet config page
-    property bool cfg_expanding
-    property int cfg_length
+    // Not in main.xml: Plasma (seen on 6.8) passes these to every applet config page too,
+    // often as undefined or null. A bool or int can't take that, and then the whole page
+    // fails to load, so they're var. The settings from main.xml always come with a value of
+    // their type (their *Default too), so those keep their types.
+    property var cfg_expanding
+    property var cfg_length
     property string cfg_icon
     property alias cfg_showNetworkIndicator: networkCheck.checked
     property alias cfg_showVolumeIndicator: volumeCheck.checked
@@ -23,6 +26,8 @@ KCM.SimpleKCM {
     property alias cfg_showPrintQueue: printQueueCheck.checked
     // Kept by the popup, not edited here
     property var cfg_colorHistory
+    property var cfg_hiddenPanelSni
+    property var cfg_hiddenPanelSniDefault
     property string cfg_lightColorScheme
     property string cfg_darkColorScheme
     property string cfg_lightPlasmaStyle
