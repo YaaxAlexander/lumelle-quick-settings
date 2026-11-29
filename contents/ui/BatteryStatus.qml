@@ -41,8 +41,10 @@ Item {
             return "";
         }
     }
-    // Same icon as the panel's battery indicator
-    readonly property string iconName: iconFor(battery.percent, battery.pluggedIn && battery.state === BatteryControlModel.Charging)
+    // Same icon as the panel's battery indicator. The bolt follows the power supply, not the
+    // charge state, as in Plasma's own BatteryIcon: with a charge limit the battery sits plugged
+    // in but not charging, and an icon without it would read as running on battery.
+    readonly property string iconName: iconFor(battery.percent, battery.pluggedIn)
 
     function iconFor(percent, charging) {
         const level = Math.max(0, Math.min(100, Math.round(percent / 10) * 10));

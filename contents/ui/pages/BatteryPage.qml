@@ -74,7 +74,9 @@ ColumnLayout {
 
                 // The computer's own battery: time left and the charge limit
                 readonly property bool own: model.IsPowerSupply
-                readonly property bool charging: model.ChargeState === BatteryControlModel.Charging
+                // The bolt: the computer's battery shows the power supply (see BatteryStatus.iconName),
+                // a peripheral its own charge state
+                readonly property bool charging: own ? status.pluggedIn : model.ChargeState === BatteryControlModel.Charging
 
                 Layout.fillWidth: true
                 // Information only
