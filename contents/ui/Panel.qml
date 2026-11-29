@@ -20,6 +20,10 @@ FocusScope {
     readonly property int pad: Kirigami.Units.gridUnit
     // Header buttons: Default or Large (the old Small, 0, shows as Default)
     readonly property int headerIconSize: Math.round(Kirigami.Units.iconSizes.smallMedium * (Plasmoid.configuration.headerIconSize >= 2 ? 1.6 : 1.3))
+    // Compact header buttons (the setting keeps Laetum's name, headerHeight): less padding
+    // around the round buttons and Back, lower pills and a smaller page title. The header
+    // follows its tallest content, so that is what makes it lower; its own minimum height is
+    // below both.
     readonly property bool thinHeader: Plasmoid.configuration.headerHeight === 1
 
     // ---- Tabs ----

@@ -313,8 +313,8 @@ KCM.SimpleKCM {
 
         QQC2.ComboBox {
             id: headerHeightCombo
-            Kirigami.FormData.label: i18n("Header height:")
-            model: [i18nc("Header height", "Default"), i18nc("Header height", "Thin")]
+            Kirigami.FormData.label: i18n("Header button padding:")
+            model: [i18nc("Header button padding", "Default"), i18nc("Header button padding", "Compact")]
         }
         QQC2.ComboBox {
             id: iconSizeCombo
