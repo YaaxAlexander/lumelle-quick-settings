@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
+import ".."
 
 // Sliders, tiles and the now-playing card. Every tile and row is its own Loader, so a
 // missing Plasma component only hides that part.
@@ -108,6 +109,30 @@ Item {
                     Layout.preferredHeight: Kirigami.Units.gridUnit * 3
                 }
             }
+
+            // Every tray app, passive and panel-hidden ones too, after the tiles in the same
+            // columns. The list comes from main.qml: nothing to load per pill.
+            Repeater {
+                model: root.tray.keys
+
+                delegate: SniTile {
+                    required property string source
+                    sni: root.tray.bySource[source] ?? null
+                    visible: sni !== null
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: Kirigami.Units.gridUnit
+                    Layout.preferredHeight: Kirigami.Units.gridUnit * 3
+                }
+            }
+        }
+
+        // The way to the Tray page, with the number of apps
+        Loader {
+            readonly property bool shown: status === Loader.Ready && item.available
+            Layout.fillWidth: true
+            visible: shown
+            active: root.tray.available
+            source: "../rows/TrayRow.qml"
         }
 
         Loader {

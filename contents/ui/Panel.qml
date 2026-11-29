@@ -61,7 +61,8 @@ FocusScope {
         "kdeconnect": "pages/KdeConnectPage.qml",
         "hotspot": "pages/HotspotPage.qml",
         "nightlight": "pages/NightLightPage.qml",
-        "vpn": "pages/VpnPage.qml"
+        "vpn": "pages/VpnPage.qml",
+        "tray": "pages/TrayPage.qml"
     })
     // Where a tile's › goes if its page can't load (e.g. an older Plasma)
     readonly property var pageFallbackKcm: ({
@@ -75,7 +76,8 @@ FocusScope {
         "kdeconnect": "",
         "hotspot": "kcm_networkmanagement",
         "nightlight": "kcm_nightlight",
-        "vpn": "kcm_networkmanagement"
+        "vpn": "kcm_networkmanagement",
+        "tray": ""
     })
     readonly property bool pageOpen: page !== "" && pageLoader.status === Loader.Ready
     readonly property var pageItem: pageOpen ? pageLoader.item : null

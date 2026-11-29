@@ -12,6 +12,10 @@ Item {
     id: tile
 
     property string iconName
+    // A theme name or a QIcon (tray apps); the theme name by default
+    property var iconSource: iconName
+    // Symbolic icons are tinted with the text colour; tray apps keep their own colours
+    property bool iconMask: true
     property string label
     // Unabbreviated name for the tooltip and screen readers
     property string fullLabel: label
@@ -22,6 +26,7 @@ Item {
     // When false the tile can't be toggled (e.g. Wi-Fi in airplane mode), but › still works
     property bool toggleEnabled: true
     property string detailsTooltip: i18n("More options")
+    property string detailsIconName: "go-next-symbolic"
 
     signal activated()
     signal detailsRequested()
@@ -105,9 +110,10 @@ Item {
                 Kirigami.Icon {
                     Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
                     Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
-                    source: tile.iconName
-                    color: tile.fg
-                    isMask: true
+                    source: tile.iconSource
+                    // "transparent" leaves the icon's own colours alone
+                    color: tile.iconMask ? tile.fg : "transparent"
+                    isMask: tile.iconMask
                 }
 
                 ColumnLayout {
@@ -165,7 +171,7 @@ Item {
                     anchors.centerIn: parent
                     width: Kirigami.Units.iconSizes.small
                     height: width
-                    source: "go-next-symbolic"
+                    source: tile.detailsIconName
                     color: tile.fg
                     isMask: true
                 }

@@ -10,6 +10,8 @@ T.AbstractButton {
     id: row
 
     property string iconName
+    // A theme name or a QIcon (tray apps); the theme name by default
+    property var iconSource: iconName
     property string title
     property string subtitle
     property bool active: false
@@ -46,7 +48,7 @@ T.AbstractButton {
 
             Kirigami.Icon {
                 anchors.fill: parent
-                source: row.iconName
+                source: row.iconSource
                 visible: !row.busy
             }
             PC3.BusyIndicator {
