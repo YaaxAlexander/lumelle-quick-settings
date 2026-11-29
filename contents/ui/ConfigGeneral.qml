@@ -15,10 +15,8 @@ KCM.SimpleKCM {
     property var cfg_expanding
     property var cfg_length
     property string cfg_icon
-    property alias cfg_showNetworkIndicator: networkCheck.checked
-    property alias cfg_showVolumeIndicator: volumeCheck.checked
-    property alias cfg_showBatteryIndicator: batteryCheck.checked
-    property alias cfg_showNotificationIndicator: notificationCheck.checked
+    property var cfg_panelIndicators: []
+    property alias cfg_showBatteryPercent: batteryPercentCheck.checked
     property alias cfg_showPanelTrayIcons: trayIconsCheck.checked
     property var cfg_tiles: []
     property alias cfg_showSliders: slidersCheck.checked
@@ -43,10 +41,8 @@ KCM.SimpleKCM {
 
     // Defaults Plasma passes in alongside the values
     property string cfg_iconDefault
-    property bool cfg_showNetworkIndicatorDefault
-    property bool cfg_showVolumeIndicatorDefault
-    property bool cfg_showBatteryIndicatorDefault
-    property bool cfg_showNotificationIndicatorDefault
+    property var cfg_panelIndicatorsDefault
+    property bool cfg_showBatteryPercentDefault
     property bool cfg_showPanelTrayIconsDefault
     property var cfg_tilesDefault
     property bool cfg_showSlidersDefault
@@ -111,32 +107,103 @@ KCM.SimpleKCM {
         { id: "custom1", name: page.cfg_custom1Name || i18n("Custom tile 1"), icon: page.cfg_custom1Icon || "system-run-symbolic" },
         { id: "custom2", name: page.cfg_custom2Name || i18n("Custom tile 2"), icon: page.cfg_custom2Icon || "system-run-symbolic" }
     ]
-    readonly property var enabledTiles: Array.from(cfg_tiles).filter(id => allTiles.some(t => t.id === id))
-    // Shown tiles first, in their order, then the hidden ones
-    readonly property var order: enabledTiles.concat(allTiles.map(t => t.id).filter(id => !enabledTiles.includes(id)))
+    readonly property var allIndicators: [
+        { id: "notifications", name: i18n("Notifications"), icon: "notification-active-symbolic" },
+        { id: "network", name: i18n("Network"), icon: "network-wireless-symbolic" },
+        { id: "volume", name: i18n("Volume"), icon: "audio-volume-high-symbolic" },
+        { id: "battery", name: i18n("Battery"), icon: "battery-080-symbolic" }
+    ]
 
-    function tileInfo(id) {
-        return allTiles.find(t => t.id === id);
-    }
+    // A list to tick and reorder, used for the panel indicators and the tiles: the shown ids
+    // first, in their order, then the hidden ones. Hands back the new list of shown ids.
+    component OrderedList: ColumnLayout {
+        id: list
 
-    function setShown(id, shown) {
-        const set = enabledTiles.filter(x => x !== id);
-        if (shown) {
-            set.push(id);
+        // [{ id, name, icon }]
+        required property var entries
+        required property var shownIds
+        signal edited(var ids)
+
+        readonly property var enabledIds: Array.from(shownIds).filter(id => entries.some(e => e.id === id))
+        readonly property var order: enabledIds.concat(entries.map(e => e.id).filter(id => !enabledIds.includes(id)))
+
+        function info(id) {
+            return entries.find(e => e.id === id);
         }
-        cfg_tiles = set;
-    }
 
-    function move(id, delta) {
-        const list = enabledTiles.slice();
-        const i = list.indexOf(id);
-        const j = i + delta;
-        if (i < 0 || j < 0 || j >= list.length) {
-            return;
+        function setShown(id, shown) {
+            const set = enabledIds.filter(x => x !== id);
+            if (shown) {
+                set.push(id);
+            }
+            edited(set);
         }
-        list[i] = list[j];
-        list[j] = id;
-        cfg_tiles = list;
+
+        function move(id, delta) {
+            const ids = enabledIds.slice();
+            const i = ids.indexOf(id);
+            const j = i + delta;
+            if (i < 0 || j < 0 || j >= ids.length) {
+                return;
+            }
+            ids[i] = ids[j];
+            ids[j] = id;
+            edited(ids);
+        }
+
+        spacing: 0
+
+        Repeater {
+            model: list.order
+
+            delegate: RowLayout {
+                id: row
+
+                required property string modelData
+                readonly property var info: list.info(modelData)
+                readonly property bool shown: list.enabledIds.includes(modelData)
+                readonly property int position: list.enabledIds.indexOf(modelData)
+
+                spacing: Kirigami.Units.smallSpacing
+
+                QQC2.CheckBox {
+                    checked: row.shown
+                    onToggled: list.setShown(row.modelData, checked)
+                    Accessible.name: row.info.name
+                }
+                Kirigami.Icon {
+                    Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                    Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                    source: row.info.icon
+                    opacity: row.shown ? 1 : 0.5
+                }
+                QQC2.Label {
+                    Layout.minimumWidth: Kirigami.Units.gridUnit * 8
+                    text: row.info.name
+                    opacity: row.shown ? 1 : 0.6
+                }
+                QQC2.ToolButton {
+                    icon.name: "arrow-up"
+                    display: QQC2.AbstractButton.IconOnly
+                    text: i18n("Move up")
+                    enabled: row.shown && row.position > 0
+                    onClicked: list.move(row.modelData, -1)
+                    QQC2.ToolTip.text: text
+                    QQC2.ToolTip.visible: hovered
+                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                }
+                QQC2.ToolButton {
+                    icon.name: "arrow-down"
+                    display: QQC2.AbstractButton.IconOnly
+                    text: i18n("Move down")
+                    enabled: row.shown && row.position < list.enabledIds.length - 1
+                    onClicked: list.move(row.modelData, 1)
+                    QQC2.ToolTip.text: text
+                    QQC2.ToolTip.visible: hovered
+                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                }
+            }
+        }
     }
 
     Kirigami.FormLayout {
@@ -157,22 +224,30 @@ KCM.SimpleKCM {
             }
         }
 
-        QQC2.CheckBox {
-            id: networkCheck
+        ColumnLayout {
             Kirigami.FormData.label: i18n("Panel indicators:")
-            text: i18n("Network")
+            Kirigami.FormData.labelAlignment: Qt.AlignTop
+            spacing: 0
+
+            OrderedList {
+                entries: page.allIndicators
+                shownIds: page.cfg_panelIndicators
+                onEdited: ids => page.cfg_panelIndicators = ids
+            }
+
+            QQC2.Label {
+                Layout.topMargin: Kirigami.Units.smallSpacing
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 18
+                text: i18n("The bell only shows while there are unread notifications or Do Not Disturb is on. Scrolling anywhere on the panel button changes the volume, even with its icon hidden.")
+                font: Kirigami.Theme.smallFont
+                opacity: 0.7
+                wrapMode: Text.WordWrap
+            }
         }
         QQC2.CheckBox {
-            id: volumeCheck
-            text: i18n("Volume (scroll to change it)")
-        }
-        QQC2.CheckBox {
-            id: batteryCheck
-            text: i18n("Battery")
-        }
-        QQC2.CheckBox {
-            id: notificationCheck
-            text: i18n("Notifications, while unread or Do Not Disturb is on")
+            id: batteryPercentCheck
+            text: i18n("Battery percentage next to its icon")
+            enabled: Array.from(page.cfg_panelIndicators).includes("battery")
         }
         QQC2.CheckBox {
             id: trayIconsCheck
@@ -188,57 +263,10 @@ KCM.SimpleKCM {
             Kirigami.FormData.labelAlignment: Qt.AlignTop
             spacing: 0
 
-            Repeater {
-                model: page.order
-
-                delegate: RowLayout {
-                    id: tileRow
-
-                    required property string modelData
-                    required property int index
-                    readonly property var info: page.tileInfo(modelData)
-                    readonly property bool shown: page.enabledTiles.includes(modelData)
-                    readonly property int position: page.enabledTiles.indexOf(modelData)
-
-                    spacing: Kirigami.Units.smallSpacing
-
-                    QQC2.CheckBox {
-                        checked: tileRow.shown
-                        onToggled: page.setShown(tileRow.modelData, checked)
-                        Accessible.name: tileRow.info.name
-                    }
-                    Kirigami.Icon {
-                        Layout.preferredWidth: Kirigami.Units.iconSizes.small
-                        Layout.preferredHeight: Kirigami.Units.iconSizes.small
-                        source: tileRow.info.icon
-                        opacity: tileRow.shown ? 1 : 0.5
-                    }
-                    QQC2.Label {
-                        Layout.minimumWidth: Kirigami.Units.gridUnit * 8
-                        text: tileRow.info.name
-                        opacity: tileRow.shown ? 1 : 0.6
-                    }
-                    QQC2.ToolButton {
-                        icon.name: "arrow-up"
-                        display: QQC2.AbstractButton.IconOnly
-                        text: i18n("Move up")
-                        enabled: tileRow.shown && tileRow.position > 0
-                        onClicked: page.move(tileRow.modelData, -1)
-                        QQC2.ToolTip.text: text
-                        QQC2.ToolTip.visible: hovered
-                        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-                    }
-                    QQC2.ToolButton {
-                        icon.name: "arrow-down"
-                        display: QQC2.AbstractButton.IconOnly
-                        text: i18n("Move down")
-                        enabled: tileRow.shown && tileRow.position < page.enabledTiles.length - 1
-                        onClicked: page.move(tileRow.modelData, 1)
-                        QQC2.ToolTip.text: text
-                        QQC2.ToolTip.visible: hovered
-                        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-                    }
-                }
+            OrderedList {
+                entries: page.allTiles
+                shownIds: page.cfg_tiles
+                onEdited: ids => page.cfg_tiles = ids
             }
 
             QQC2.Label {

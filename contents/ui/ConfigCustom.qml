@@ -39,14 +39,10 @@ KCM.SimpleKCM {
     property var cfg_length
     property var cfg_icon
     property var cfg_iconDefault
-    property var cfg_showNetworkIndicator
-    property var cfg_showNetworkIndicatorDefault
-    property var cfg_showVolumeIndicator
-    property var cfg_showVolumeIndicatorDefault
-    property var cfg_showBatteryIndicator
-    property var cfg_showBatteryIndicatorDefault
-    property var cfg_showNotificationIndicator
-    property var cfg_showNotificationIndicatorDefault
+    property var cfg_panelIndicators
+    property var cfg_panelIndicatorsDefault
+    property var cfg_showBatteryPercent
+    property var cfg_showBatteryPercentDefault
     property var cfg_showPanelTrayIcons
     property var cfg_showPanelTrayIconsDefault
     property var cfg_hiddenPanelSni

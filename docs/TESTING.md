@@ -16,10 +16,13 @@ plasmoidviewer -a . -l topedge -f horizontal
 
 ## Panel button
 
-- [ ] Network, volume and battery icons show (battery only on a laptop)
-- [ ] Scrolling on the button changes the volume
+- [ ] By default, left to right: bell (only while there are unread notifications or Do Not Disturb is on), network, volume, battery (only on a laptop) with its percentage, e.g. "65 %", right of the icon
+- [ ] Scrolling on the button changes the volume, also with the volume icon unticked
 - [ ] A bell appears while there are unread notifications and goes away after opening the Notifications tab; it is crossed out during Do Not Disturb
+- [ ] Settings → General → Panel indicators: unticking an indicator hides it, the arrows reorder them, and the panel follows after Apply; the order and ticks are still there after reopening the settings and after `plasmashell --replace`
+- [ ] Unticking "Battery percentage" leaves the icon alone; the button gets narrower and keeps touching its neighbours
 - [ ] Hiding all indicators in the settings shows the panel icon instead
+- [ ] On a vertical (side) panel the indicators stack, centred, and the percentage sits under the battery icon in smaller text that fits the panel's width. Known limit: on a panel under about 26 px wide the text, already at its smallest size, can overflow the button slightly
 
 ## Tray
 

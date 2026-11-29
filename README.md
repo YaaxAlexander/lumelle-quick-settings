@@ -41,7 +41,7 @@ It talks to the same Plasma components as the built-in system tray applets (Netw
 - **Print queue card** while something is printing, with a cancel button per job
 - **Header** with a ring: the battery's charge, whether it's plugged in and charging, and the time left (on laptops), or, if you choose, CPU usage with the RAM in use, or GPU usage with the VRAM in use. Next to it are System Settings and Power (lock, sleep, hibernate, restart, shut down, switch user, log out). The header comes in a default and a thin height
 - **Keyboard:** Ctrl+Tab to switch tabs, Esc to go back from a page or close
-- **Panel indicators:** network, volume and battery icons, plus a bell while there are unread notifications (crossed out during Do Not Disturb); scroll on them to change the volume
+- **Panel indicators:** a bell while there are unread notifications (crossed out during Do Not Disturb), network, volume and battery with its percentage, in the order you choose; scroll on them to change the volume
 - Uses your **colour scheme's accent colour**, like Laetum Launcher
 
 ## Requirements
@@ -109,7 +109,7 @@ Right-click the icon → **Configure Laetum Control Center…**.
 | Setting | What it does |
 | --- | --- |
 | Panel icon | Shown when all panel indicators are hidden or unavailable |
-| Panel indicators | Show or hide the network, volume, battery and notification icons on the panel |
+| Panel indicators | Which of the notification, network, volume and battery icons show on the panel, and their order; the battery percentage next to its icon; tray app icons left of them (off by default: tray apps are always in the popup) |
 | Tiles | Which tiles appear, and their order |
 | Show | Volume and brightness sliders, media player, removable devices, print queue |
 | Tabs | Show or hide the Notifications tab |

@@ -8,16 +8,12 @@
     <entry name="icon" type="String">
       <default>preferences-system-symbolic</default>
     </entry>
-    <entry name="showNetworkIndicator" type="Bool">
-      <default>true</default>
+    <!-- Panel indicators shown, in order: notifications, network, volume, battery.
+         The bell shows only while there are unread notifications or Do Not Disturb is on. -->
+    <entry name="panelIndicators" type="StringList">
+      <default>notifications,network,volume,battery</default>
     </entry>
-    <entry name="showVolumeIndicator" type="Bool">
-      <default>true</default>
-    </entry>
-    <entry name="showBatteryIndicator" type="Bool">
-      <default>true</default>
-    </entry>
-    <entry name="showNotificationIndicator" type="Bool">
+    <entry name="showBatteryPercent" type="Bool">
       <default>true</default>
     </entry>
     <!-- Tray app icons in the panel too; off, they're only in the popup -->
