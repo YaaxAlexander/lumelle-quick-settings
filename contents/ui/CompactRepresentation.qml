@@ -156,6 +156,12 @@ MouseArea {
             Layout.preferredWidth: compact.iconSize
             Layout.preferredHeight: compact.iconSize
             Layout.alignment: Qt.AlignCenter
+            Binding {
+                target: notifications.item
+                property: "alwaysShow"
+                value: Plasmoid.configuration.alwaysShowNotificationIndicator
+                when: notifications.status === Loader.Ready
+            }
         }
 
         // Fallback when every indicator is hidden or unavailable

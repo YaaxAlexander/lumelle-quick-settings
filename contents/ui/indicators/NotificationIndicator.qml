@@ -5,14 +5,22 @@ import ".."
 
 // Bell while there are unread notifications, crossed out while Do Not Disturb is on.
 // Reading them in the Notifications tab clears it (same shared model).
+// With alwaysShow, it stays in an idle icon while there's nothing unread.
 Kirigami.Icon {
     id: indicator
 
+    // Set by the panel button
+    property bool alwaysShow: false
+
     readonly property int unreadCount: unread.count
     readonly property bool inhibited: NotificationManager.Server.inhibited
-    readonly property bool available: NotificationManager.Server.valid && (unreadCount > 0 || inhibited)
+    // Server.valid is only true in the process that hosts the notification server (plasmashell,
+    // not plasmoidviewer): elsewhere the bell would have no state to show, even with alwaysShow
+    readonly property bool available: NotificationManager.Server.valid && (alwaysShow || unreadCount > 0 || inhibited)
 
-    source: inhibited ? "notifications-disabled-symbolic" : "notification-active-symbolic"
+    source: inhibited ? "notifications-disabled-symbolic"
+          : unreadCount > 0 ? "notification-active-symbolic"
+          : "notification-inactive-symbolic"
 
     UnreadCounter {
         id: unread

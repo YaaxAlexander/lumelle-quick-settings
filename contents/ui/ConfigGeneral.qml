@@ -17,6 +17,7 @@ KCM.SimpleKCM {
     property string cfg_icon
     property var cfg_panelIndicators: []
     property alias cfg_showBatteryPercent: batteryPercentCheck.checked
+    property alias cfg_alwaysShowNotificationIndicator: alwaysBellCheck.checked
     property alias cfg_showPanelTrayIcons: trayIconsCheck.checked
     // Ids of the tray apps kept out of the panel
     property var cfg_hiddenPanelSni: []
@@ -46,6 +47,7 @@ KCM.SimpleKCM {
     property string cfg_iconDefault
     property var cfg_panelIndicatorsDefault
     property bool cfg_showBatteryPercentDefault
+    property bool cfg_alwaysShowNotificationIndicatorDefault
     property bool cfg_showPanelTrayIconsDefault
     property var cfg_hiddenPanelSniDefault
     property var cfg_tilesDefault
@@ -310,7 +312,7 @@ KCM.SimpleKCM {
             QQC2.Label {
                 Layout.topMargin: Kirigami.Units.smallSpacing
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 18
-                text: i18n("The bell only shows while there are unread notifications or Do Not Disturb is on. Scrolling anywhere on the panel button changes the volume, even with its icon hidden.")
+                text: i18n("Unless it's set to always show, the bell only shows while there are unread notifications or Do Not Disturb is on. Scrolling anywhere on the panel button changes the volume, even with its icon hidden.")
                 font: Kirigami.Theme.smallFont
                 opacity: 0.7
                 wrapMode: Text.WordWrap
@@ -320,6 +322,11 @@ KCM.SimpleKCM {
             id: batteryPercentCheck
             text: i18n("Battery percentage next to its icon")
             enabled: Array.from(page.cfg_panelIndicators).includes("battery")
+        }
+        QQC2.CheckBox {
+            id: alwaysBellCheck
+            text: i18n("Always show the notification bell")
+            enabled: Array.from(page.cfg_panelIndicators).includes("notifications")
         }
         QQC2.CheckBox {
             id: trayIconsCheck
