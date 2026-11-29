@@ -132,5 +132,6 @@ Only in the real panel (Lumelle in plasmashell, without the stock System Tray):
 
 ## Settings
 
+- [ ] In the real panel, General and Custom Tiles both open, one after the other and in either order, and Apply saves the page on screen; the log shows no "Could not set initial property" for `cfg_expanding` or `cfg_length`
 - [ ] Tiles can be hidden and reordered
 - [ ] Each "Show" and "Tabs" checkbox hides its part
