@@ -76,7 +76,7 @@ Only in the real panel (Lumelle in plasmashell, without the stock System Tray):
 - [ ] Power Mode opens a menu with the available profiles
 - [ ] Tile titles and statuses fit on one line (or elide), and the › segment stays clear of the text
 - [ ] Dark Mode (not in the default tile list; switch it on in the settings) switches light ↔ dark and back to the original scheme or theme
-- [ ] Clipboard shows the item count; its page lists the history, clicking an entry copies it, Clear history empties it
+- [ ] Only in the real panel: Clipboard shows the item count; its page lists the history, clicking an entry copies it, Clear history empties it. Don't open the Clipboard page in plasmoidviewer: its HistoryModel is a second Klipper history in another process, writing to the same `~/.local/share/klipper/history3.sqlite` (Clear history there deletes the saved history)
 - [ ] KDE Connect tile shows the phone's name and battery (when the phone sends it); its page: battery, ring / browse / send files / send clipboard work, files dropped on a device are sent; the remote keyboard field appears while the phone asks for it; phone notifications can be dismissed and replied to
 - [ ] Screenshot (not in the default tile list; switch it on in the settings): click closes the popup and starts Spectacle's region selection; › menu modes work
 - [ ] Night Light (not in the default tile list; switch it on in the settings): click pauses and resumes; › page: Pause for an hour / until tomorrow morning show the time on the tile and resume by themselves, Resume now works, the temperature slider shows the colour while dragging and is kept after release, the header switch turns Night Light off and on
