@@ -14,7 +14,8 @@
         "Id": "local.lumelle.quicksettings",
         "License": "GPL-3.0-or-later",
         "Name": "Lumelle Quick Settings",
-        "Version": "0.1.0"
+        "Version": "0.1.0",
+        "Website": "https://github.com/YaaxAlexander/lumelle-quick-settings"
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0"
