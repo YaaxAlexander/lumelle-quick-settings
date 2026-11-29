@@ -39,6 +39,9 @@ Like Laetum, it talks to the same Plasma components as the built-in tray applets
 - **Tray:** every tray app (StatusNotifierItem) shows as a pill after the tiles. Click it to activate the app; its ≡ button opens the app's own menu. A **Tray** row under the tiles leads to the Tray page with the full list
 - **Tray icons in the panel** (optional, off by default): the apps' own icons left of the indicators, as in the System Tray. Left click activates, right click opens the menu, middle click is the secondary action and the wheel scrolls the app. Idle (passive) apps and the ones you hide in the settings stay in the popup only
 - **Panel indicators:** notification bell, network, volume and battery, in the order you choose, with the battery percentage to the right of its icon. The bell shows while there are unread notifications or Do Not Disturb is on (crossed out), or always if you choose. Scroll anywhere on the panel button to change the volume. The bolt on the battery icon means it's on AC power, as in Plasma, not necessarily charging
+
+  <img src="docs/panel-indicators.png" alt="The panel indicators on a real top panel: the notification bell, network, volume and a battery icon with the bolt, followed by 18 %"><br><sub>Screenshot of the real panel (Plasma 6.8.3, Wayland), at its actual size: bell, network, volume and battery on AC power at 18 %.</sub>
+
 - **Notifications tab:** your notification history as cards, with their action buttons, grouped by app, with job progress (Pause, Cancel, Open) and picture thumbnails. It uses the same history as Plasma's Notifications widget
 - **Cards** for removable devices (free space, open, eject) and the print queue while something is printing; a **media player card** for the current MPRIS player (off by default)
 - **Keyboard:** Ctrl+Tab to switch tabs, Esc to go back from a page or close
