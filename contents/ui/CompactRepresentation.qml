@@ -45,13 +45,14 @@ MouseArea {
         rowSpacing: Kirigami.Units.smallSpacing
         columnSpacing: Kirigami.Units.smallSpacing
 
-        // Tray apps, left of the indicators. They take their own clicks and wheel; the list
-        // lives in main.qml, so this view can come and go without the model.
+        // Tray apps, left of the indicators, only if turned on (they're always in the popup).
+        // They take their own clicks and wheel; the list lives in main.qml, so this view can
+        // come and go without the model.
         Loader {
             id: trayIcons
             readonly property bool shown: status === Loader.Ready && root.tray.panelCount > 0
             visible: shown
-            active: root.tray.available
+            active: root.tray.available && Plasmoid.configuration.showPanelTrayIcons
             source: "TrayIcons.qml"
             Binding {
                 target: trayIcons.item

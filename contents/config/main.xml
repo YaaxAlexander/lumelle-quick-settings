@@ -20,6 +20,10 @@
     <entry name="showNotificationIndicator" type="Bool">
       <default>true</default>
     </entry>
+    <!-- Tray app icons in the panel too; off, they're only in the popup -->
+    <entry name="showPanelTrayIcons" type="Bool">
+      <default>false</default>
+    </entry>
     <!-- Tray apps kept out of the panel, by their StatusNotifierItem Id; they stay in the popup -->
     <entry name="hiddenPanelSni" type="StringList">
       <default></default>

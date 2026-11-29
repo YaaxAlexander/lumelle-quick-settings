@@ -47,6 +47,8 @@ KCM.SimpleKCM {
     property var cfg_showBatteryIndicatorDefault
     property var cfg_showNotificationIndicator
     property var cfg_showNotificationIndicatorDefault
+    property var cfg_showPanelTrayIcons
+    property var cfg_showPanelTrayIconsDefault
     property var cfg_hiddenPanelSni
     property var cfg_hiddenPanelSniDefault
     property var cfg_tiles

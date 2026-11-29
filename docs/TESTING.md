@@ -25,9 +25,12 @@ plasmoidviewer -a . -l topedge -f horizontal
 
 What the viewer can show and what needs the real panel are listed apart. In `plasmoidviewer` the tray lists the apps of your session, but Lumelle runs in another process: Klipper is not kept alive there (on purpose, see `main.qml`), and the viewer's desktop containment gives the panel button only 48 px, so with many tray icons the row overflows it.
 
+By default tray apps are only in the popup: with "Tray apps" off under Panel indicators, no tray icon shows in the panel. The panel-icon checks below need it on.
+
 In the viewer:
 
-- [ ] Tray apps show left of the indicators, in their own colours; passive apps don't
+- [ ] With "Tray apps" off (the default), the panel shows no tray icon, and the popup's pills and Tray page still list every app
+- [ ] With it on, tray apps show left of the indicators, in their own colours; passive apps don't
 - [ ] Hovering an icon: the applet's tooltip shows that app's title and description
 - [ ] Left click: the app's main action (a menu-only app opens its menu); the popup stays closed
 - [ ] Right click: the app's own menu, under the icon; submenus open, including ones the app fills on demand; check boxes and radio entries show their state; greyed-out entries can't be clicked; `_` mnemonics show underlined and a literal `__` as `_`
@@ -37,7 +40,7 @@ In the viewer:
 - [ ] Starting and quitting an app with the popup closed adds and removes its icon; then the popup and the Tray page list the same apps, once each
 - [ ] Popup: one pill per tray app after the tiles, passive ones included; the main part does the left-click action and ≡ opens the menu; closing the popup closes a menu opened from it
 - [ ] The Tray row's › opens the Tray page: every app, passive and panel-hidden ones marked; a row click does the main action, ≡ opens the menu
-- [ ] With `hiddenPanelSni` set to an app's Id (no settings page yet; edit the applet's config), its icon leaves the panel and stays in the popup
+- [ ] With tray apps on and `hiddenPanelSni` set to an app's Id (no settings page yet; edit the applet's config), its icon leaves the panel and stays in the popup
 - [ ] An app asking for attention switches to its attention icon and shows in the panel
 
 Only in the real panel (Lumelle in plasmashell, without the stock System Tray):

@@ -19,6 +19,7 @@ KCM.SimpleKCM {
     property alias cfg_showVolumeIndicator: volumeCheck.checked
     property alias cfg_showBatteryIndicator: batteryCheck.checked
     property alias cfg_showNotificationIndicator: notificationCheck.checked
+    property alias cfg_showPanelTrayIcons: trayIconsCheck.checked
     property var cfg_tiles: []
     property alias cfg_showSliders: slidersCheck.checked
     property alias cfg_showMedia: mediaCheck.checked
@@ -46,6 +47,7 @@ KCM.SimpleKCM {
     property bool cfg_showVolumeIndicatorDefault
     property bool cfg_showBatteryIndicatorDefault
     property bool cfg_showNotificationIndicatorDefault
+    property bool cfg_showPanelTrayIconsDefault
     property var cfg_tilesDefault
     property bool cfg_showSlidersDefault
     property bool cfg_showMediaDefault
@@ -171,6 +173,10 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: notificationCheck
             text: i18n("Notifications, while unread or Do Not Disturb is on")
+        }
+        QQC2.CheckBox {
+            id: trayIconsCheck
+            text: i18n("Tray apps, left of the indicators (they're always in the popup)")
         }
 
         Item {
