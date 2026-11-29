@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.kirigami as Kirigami
 import org.kde.plasma.extras as PlasmaExtras
 import ".."
 
@@ -28,10 +29,15 @@ Tile {
     // The daemon's list has no guaranteed order, so it's sorted by this rank; unknown profiles
     // are left out of the steps (from one of them the wheel does nothing).
     readonly property var profileRank: ({ "power-saver": 0, "balanced": 1, "performance": 2 })
-    // A touchpad sends many small deltas: they add up here and every 120 (one wheel notch) is one
-    // step, the remainder is kept for the next event. Turning back the other way drops it, so a
-    // leftover half gesture can't add to a later one in the opposite direction
+    // Mouse wheel: the deltas add up here and every 120 (one notch) is one step, the remainder is
+    // kept for the next event. Turning back the other way drops it
     property int wheelDelta: 0
+    // Touchpad: at most one step per gesture, once its fingers have scrolled this far. Qt's
+    // angleDelta doesn't work here: on Wayland, QtWayland makes it 12 × the scroll distance, so
+    // every 10 px was a notch and a short swipe went through several profiles
+    readonly property real gestureThreshold: Kirigami.Units.gridUnit * 2
+    property real gestureDelta: 0
+    property bool gestureStepped: false
 
     function stepProfile(steps) {
         const ordered = Array.from(power.profileList)
@@ -62,12 +68,50 @@ Tile {
         }
     }
 
+    function addGestureDelta(delta) {
+        if (gestureStepped || delta === 0) {
+            return;
+        }
+        if (gestureDelta !== 0 && Math.sign(delta) !== Math.sign(gestureDelta)) {
+            gestureDelta = 0;
+        }
+        gestureDelta += delta;
+        if (Math.abs(gestureDelta) >= gestureThreshold) {
+            gestureStepped = true;
+            stepProfile(Math.sign(gestureDelta));
+        }
+    }
+
+    function endGesture() {
+        gestureDelta = 0;
+        gestureStepped = false;
+    }
+
     WheelHandler {
         enabled: power.available
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        // The handler goes inactive at the touchpad's ScrollEnd (fingers lifted)
+        onActiveChanged: if (!active) tile.endGesture()
         onWheel: (event) => {
-            // angleDelta, like the volume applet: Qt fills it for touchpads too, in 1/8 degree
-            tile.addWheelDelta(event.inverted ? -event.angleDelta.y : event.angleDelta.y);
+            // Inverted (natural scrolling): negated, like the volume applet
+            const sign = event.inverted ? -1 : 1;
+            // Only a touchpad gesture has scroll phases. Not event.device: on Wayland every wheel
+            // event comes from the seat's one pointer, which on a laptop reports itself as the
+            // touchpad, mouse wheel included
+            if (event.phase === Qt.NoScrollPhase) {
+                tile.addWheelDelta(sign * event.angleDelta.y);
+                return;
+            }
+            // Momentum keeps scrolling after the fingers are lifted: not a deliberate gesture
+            if (event.phase === Qt.ScrollMomentum) {
+                return;
+            }
+            if (event.phase === Qt.ScrollBegin) {
+                tile.endGesture();
+            }
+            // Only pixelDelta counts: QtWayland rounds it and carries the remainder, so a frame under
+            // half a pixel has pixelDelta 0 but angleDelta not, and that distance comes back later
+            tile.addGestureDelta(sign * event.pixelDelta.y);
         }
     }
 

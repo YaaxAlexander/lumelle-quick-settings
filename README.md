@@ -31,7 +31,7 @@ Like Laetum, it talks to the same Plasma components as the built-in tray applets
   - **Dark Mode** applies your default light or dark global theme (System Settings → Colors & Themes) if both are set, and otherwise switches the colour scheme, remembering the one you switched away from
   - **KDE Connect** shows the phone's battery on the tile and opens a page like the KDE Connect applet: each connected device's battery, ring / browse files / send files / send clipboard, the remote keyboard field and the phone's notifications (dismiss or reply)
   - **Clipboard** opens Klipper's history, with thumbnails for pictures; click an entry to copy it again. It is only offered when Lumelle runs inside plasmashell (see [Requirements](#requirements))
-  - **Power Mode** opens a menu with the available profiles; scrolling over it (mouse wheel or touchpad) moves one profile towards Performance (up) or Power Save (down), stopping at the ends
+  - **Power Mode** opens a menu with the available profiles; scrolling over it moves one profile towards Performance (up) or Power Save (down), stopping at the ends: one per mouse wheel notch, and at most one per touchpad gesture
   - **Screenshot** takes a region screenshot with Spectacle; › offers full screen, active window, screen recording and opening Spectacle
   - **Hotspot** shares this computer's connection over Wi-Fi; › shows and edits the network name and password
   - **VPN** connects and disconnects the VPN connections set up in the network settings; › lists them all and warns when IPv6 traffic goes around the VPN

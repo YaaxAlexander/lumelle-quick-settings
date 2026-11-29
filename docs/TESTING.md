@@ -85,7 +85,7 @@ Only in the real panel (Lumelle in plasmashell, without the stock System Tray):
 - [ ] Power Mode opens a menu with the available profiles
 - [ ] Mouse wheel up over Power Mode (also over its ›) moves one profile towards Performance per notch, wheel down towards Power Save; the tile shows the profile the daemon reports
 - [ ] At Performance, wheel up does nothing; at Power Save, wheel down does nothing (no wrap-around)
-- [ ] Touchpad: a short two-finger scroll doesn't change the profile until it adds up to about one wheel notch; a long scroll can step more than once, never more than once per notch; scrolling back the other way starts counting afresh; with natural scrolling on or off, the same finger movement steps the same way, as with the volume applet
+- [ ] Touchpad: a short two-finger scroll (less than about two grid units, ~36 px at the default font) doesn't change the profile; a longer one moves exactly one profile, however far it goes; lifting the fingers and scrolling again moves one more; scrolling back the other way within a gesture before it has stepped starts counting afresh; with natural scrolling on or off, the same finger movement steps the same way, as with the volume applet
 - [ ] After scrolling, clicking the tile still opens the menu and › still opens the power settings
 - [ ] The wheel over the other tiles, the sliders' empty space and the rest of the popup does nothing new
 - [ ] Tile titles and statuses fit on one line (or elide), and the › segment stays clear of the text
