@@ -90,6 +90,22 @@ PlasmoidItem {
         source: "NightLightControl.qml"
     }
 
+    // ---- Tray ----
+    // One StatusNotifierModel per Lumelle, here so it lives with the popup closed and the panel
+    // icons and the popup share it. Loaded on its own: without the private module only the
+    // tray goes away.
+    Loader {
+        id: trayModelLoader
+        source: "backends/TrayModelBackend.qml"
+    }
+
+    readonly property alias tray: trayControl
+    TrayControl {
+        id: trayControl
+        backend: trayModelLoader.status === Loader.Ready ? trayModelLoader.item : null
+        popupOpen: root.expanded
+    }
+
     // Through Klipper, so it works with the popup closed and lands in the clipboard history.
     // Without Klipper (the tray's Clipboard entry turned off) through Qt's clipboard instead.
     function copyText(text) {

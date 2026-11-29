@@ -20,6 +20,10 @@
     <entry name="showNotificationIndicator" type="Bool">
       <default>true</default>
     </entry>
+    <!-- Tray apps kept out of the panel, by their StatusNotifierItem Id; they stay in the popup -->
+    <entry name="hiddenPanelSni" type="StringList">
+      <default></default>
+    </entry>
 
     <!-- Popup -->
     <entry name="tiles" type="StringList">
