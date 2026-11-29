@@ -119,8 +119,9 @@ PlasmoidItem {
             copyHelper.copy();
             return;
         }
-        // No "signature" key in D-Bus calls: Plasma 6.7 then sends the call without its
-        // arguments and it fails. The typed values (DBus.string, DBus.uint32) set the types.
+        // No "signature" key: the D-Bus plugin then reads the argument types from Klipper's
+        // introspection. A signature has to be a structure, "(s)": a bare "s" sends the call
+        // without its arguments.
         DBus.SessionBus.asyncCall({
             "service": "org.kde.klipper",
             "path": "/klipper",
