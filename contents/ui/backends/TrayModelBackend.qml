@@ -67,6 +67,11 @@ Item {
     // batched through Qt.callLater instead.
     property var rows: ({})
     property bool rebuildQueued: false
+    // Set while the bridge itself is being destroyed (its Loader turned inactive). The row
+    // delegates' onDestruction still call remove(), and a rebuild queued then would run after
+    // keyModel is gone: keyModel.get() on it crashes in QQmlListModel::get.
+    property bool dying: false
+    Component.onDestruction: dying = true
 
     ListModel {
         id: keyModel
@@ -81,6 +86,8 @@ Item {
 
     function rebuild() {
         rebuildQueued = false
+        if (dying)
+            return
         const list = []
         const map = {}
         for (const key in rows) {
@@ -136,7 +143,7 @@ Item {
     }
 
     function remove(source) {
-        if (rows[source] === undefined)
+        if (dying || rows[source] === undefined)
             return
         delete rows[source]
         queueRebuild()
