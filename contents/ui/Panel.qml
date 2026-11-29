@@ -263,17 +263,27 @@ FocusScope {
                     source: "BatteryPill.qml"
                 }
 
-                // Its own Loader: without the keyboard layout module only this pill goes away
+                // Its own Loader: without the keyboard layout module only this pill goes away.
+                // Switched off in the settings it isn't created at all, so nothing listens to
+                // the layout service for a pill that doesn't show.
                 Loader {
                     id: keyboardPill
-                    readonly property bool shown: status === Loader.Ready && item.hasLayouts
+                    // item goes null as the Loader turns inactive, while status still reads Ready
+                    readonly property bool shown: status === Loader.Ready && item !== null && item.hasLayouts
                     Layout.preferredHeight: homeHeader.pillHeight
                     visible: shown
+                    active: Plasmoid.configuration.showKeyboardLayoutPill
                     // Created as a pill from the start, not as the panel icon and then switched
                     Component.onCompleted: setSource("KeyboardLayoutIndicator.qml", {
                         "pill": true,
                         "iconSize": Kirigami.Units.iconSizes.smallMedium
                     })
+                }
+                Binding {
+                    target: keyboardPill.item
+                    property: "displayStyle"
+                    value: Plasmoid.configuration.keyboardLayoutDisplayStyle
+                    when: keyboardPill.status === Loader.Ready
                 }
 
                 Item {

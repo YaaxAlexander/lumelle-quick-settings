@@ -37,6 +37,8 @@ KCM.SimpleKCM {
     // 1 = Default, 2 = Large; 0 was Small and now counts as Default
     property int cfg_headerIconSize
     property alias cfg_headerHeight: headerHeightCombo.currentIndex
+    property alias cfg_showKeyboardLayoutPill: keyboardPillCheck.checked
+    property alias cfg_keyboardLayoutDisplayStyle: keyboardStyleCombo.currentIndex
     property alias cfg_animateClick: clickCheck.checked
 
     // Defaults Plasma passes in alongside the values
@@ -59,6 +61,8 @@ KCM.SimpleKCM {
     property bool cfg_showNotificationsTabDefault
     property int cfg_headerIconSizeDefault
     property int cfg_headerHeightDefault
+    property bool cfg_showKeyboardLayoutPillDefault
+    property int cfg_keyboardLayoutDisplayStyleDefault
     property bool cfg_animateClickDefault
 
     // Custom tiles: edited on the Custom Tiles page (only the page on screen is saved)
@@ -318,6 +322,19 @@ KCM.SimpleKCM {
             model: [i18nc("Header button size", "Default"), i18nc("Header button size", "Large")]
             currentIndex: page.cfg_headerIconSize >= 2 ? 1 : 0
             onActivated: index => page.cfg_headerIconSize = index + 1
+        }
+
+        QQC2.CheckBox {
+            id: keyboardPillCheck
+            Kirigami.FormData.label: i18n("Keyboard layout:")
+            text: i18n("Show in the header")
+        }
+        // The stock Keyboard Layout applet's display styles, in its order
+        QQC2.ComboBox {
+            id: keyboardStyleCombo
+            Kirigami.FormData.label: i18n("Display style:")
+            enabled: keyboardPillCheck.checked
+            model: [i18n("Layout name"), i18n("Flag"), i18n("Flag with layout name")]
         }
 
         QQC2.CheckBox {

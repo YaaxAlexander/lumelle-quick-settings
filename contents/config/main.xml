@@ -52,6 +52,14 @@
     <entry name="headerHeight" type="Int">
       <default>0</default>
     </entry>
+    <!-- Keyboard layout pill in the popup header. Style as the stock Keyboard Layout applet:
+         0 = layout name, 1 = flag, 2 = flag with the name as a badge -->
+    <entry name="showKeyboardLayoutPill" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="keyboardLayoutDisplayStyle" type="Int">
+      <default>0</default>
+    </entry>
     <!-- Remembered between runs -->
     <entry name="colorHistory" type="StringList">
       <default></default>

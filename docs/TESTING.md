@@ -58,6 +58,7 @@ Only in the real panel (Lumelle in plasmashell, without the stock System Tray):
 - [ ] The header has no band of its own: pills and buttons sit on the popup's background, lined up with the sliders and tiles; the same on a page (Back, title, status, switch)
 - [ ] Laptop: a battery pill on the left with the icon and percentage; its tooltip shows the plugged in/charging state and the time left; hovering it shows a hand cursor and a darker tint; desktop: no battery pill
 - [ ] Keyboard layout pill next to it shows the current layout; clicking opens the layout list and picking one switches it; the wheel cycles layouts; the tooltip shows the layout's full name; hidden without keyboard layouts
+- [ ] Keyboard layout settings: "Show in the header" off removes the pill; Display style Layout name, Flag and Flag with layout name each show as in the stock Keyboard Layout applet (a layout without a flag shows its name); Display style is greyed out while the pill is off
 - [ ] There's no CPU/GPU option any more, in the header or in the settings
 - [ ] Round buttons on the right: screenshot, System Settings, Power
 - [ ] Screenshot button: click closes the popup and starts Spectacle's region selection; right-click and press and hold open the menu with the other modes, which work

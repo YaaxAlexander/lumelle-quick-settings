@@ -63,6 +63,10 @@ KCM.SimpleKCM {
     property var cfg_headerIconSizeDefault
     property var cfg_headerHeight
     property var cfg_headerHeightDefault
+    property var cfg_showKeyboardLayoutPill
+    property var cfg_showKeyboardLayoutPillDefault
+    property var cfg_keyboardLayoutDisplayStyle
+    property var cfg_keyboardLayoutDisplayStyleDefault
     property var cfg_colorHistory
     property var cfg_colorHistoryDefault
     property var cfg_lightColorScheme
