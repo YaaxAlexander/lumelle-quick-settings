@@ -36,7 +36,8 @@ KCM.SimpleKCM {
     property alias cfg_showNotificationsTab: notificationsTabCheck.checked
     // 1 = Default, 2 = Large; 0 was Small and now counts as Default
     property int cfg_headerIconSize
-    property alias cfg_headerHeight: headerHeightCombo.currentIndex
+    // 0 = Default, 1 = Compact header (the key keeps Laetum's name)
+    property int cfg_headerHeight
     property alias cfg_showKeyboardLayoutPill: keyboardPillCheck.checked
     property alias cfg_keyboardLayoutDisplayStyle: keyboardStyleCombo.currentIndex
     property alias cfg_animateClick: clickCheck.checked
@@ -455,10 +456,12 @@ KCM.SimpleKCM {
             text: i18n("Notifications")
         }
 
-        QQC2.ComboBox {
-            id: headerHeightCombo
-            Kirigami.FormData.label: i18n("Header button padding:")
-            model: [i18nc("Header button padding", "Default"), i18nc("Header button padding", "Compact")]
+        QQC2.CheckBox {
+            id: compactHeaderCheck
+            Kirigami.FormData.label: i18n("Header:")
+            text: i18n("Compact header")
+            checked: page.cfg_headerHeight === 1
+            onToggled: page.cfg_headerHeight = checked ? 1 : 0
         }
         QQC2.ComboBox {
             id: iconSizeCombo

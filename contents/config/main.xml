@@ -48,9 +48,9 @@
     <entry name="headerIconSize" type="Int">
       <default>1</default>
     </entry>
-    <!-- 0 = Default, 1 = Compact header buttons: less padding around the round buttons and
-         Back, and lower pills, which lowers the header a little. Laetum's name for it is kept,
-         so a saved choice carries over. -->
+    <!-- 0 = Default, 1 = Compact header: less padding around the round buttons and Back,
+         lower pills and a smaller page title, which lowers the header a little. Laetum's name
+         for it is kept, so a saved choice carries over. -->
     <entry name="headerHeight" type="Int">
       <default>0</default>
     </entry>

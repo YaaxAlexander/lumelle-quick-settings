@@ -64,8 +64,8 @@ Only in the real panel (Lumelle in plasmashell, without the stock System Tray):
 - [ ] Round buttons on the right: screenshot, System Settings, Power
 - [ ] Screenshot button: click closes the popup and starts Spectacle's region selection; right-click and press and hold open the menu with the other modes, which work
 - [ ] The System Settings button opens System Settings, Power opens the session menu
-- [ ] Header button padding Compact: less room around the round buttons and Back and lower pills, so a slightly lower header; the pills and the buttons fit, also with Large buttons and on a page (Back, title, status, switch)
-- [ ] Opening and closing a page doesn't change the header's height, with Default and Compact padding and with Default and Large buttons
+- [ ] Compact header: less room around the round buttons and Back and lower pills, so a slightly lower header; the pills and the buttons fit, also with Large buttons and on a page (Back, title, status, switch)
+- [ ] Opening and closing a page doesn't change the header's height, with the header compact and not, and with Default and Large buttons
 - [ ] Header buttons: Default and Large; a setting saved as the old Small shows as Default
 - [ ] About page: the website links to GitHub, "Report an issue" to the GitHub issues
 
