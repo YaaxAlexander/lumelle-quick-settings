@@ -13,8 +13,12 @@ PlasmoidItem {
     Plasmoid.icon: Plasmoid.configuration.icon
     preferredRepresentation: compactRepresentation
     hideOnWindowDeactivate: true
-    toolTipMainText: Plasmoid.title
-    toolTipSubText: i18n("Quick settings, volume, brightness and media")
+    // Over a tray icon the applet's own tooltip shows that app instead. One tooltip, placed by
+    // the shell: a second tooltip area per icon would compete with this one.
+    property string trayHoverSource: ""
+    readonly property var trayHover: trayHoverSource !== "" ? (tray.bySource[trayHoverSource] ?? null) : null
+    toolTipMainText: trayHover ? trayHover.title : Plasmoid.title
+    toolTipSubText: trayHover ? trayHover.description : i18n("Quick settings, volume, brightness and media")
 
     // Same accent handling as Laetum Launcher: the colour scheme's accent colour, even with
     // Plasma styles that ship their own highlight colour

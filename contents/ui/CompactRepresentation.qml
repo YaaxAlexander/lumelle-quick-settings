@@ -4,7 +4,8 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 
-// Panel button: network, volume and battery indicators side by side, like the system tray.
+// Panel button: tray apps, then network, volume and battery indicators side by side, like the
+// system tray.
 // Each indicator lives in its own file so a missing Plasma component only hides that icon.
 MouseArea {
     id: compact
@@ -43,6 +44,28 @@ MouseArea {
         flow: compact.vertical ? GridLayout.TopToBottom : GridLayout.LeftToRight
         rowSpacing: Kirigami.Units.smallSpacing
         columnSpacing: Kirigami.Units.smallSpacing
+
+        // Tray apps, left of the indicators. They take their own clicks and wheel; the list
+        // lives in main.qml, so this view can come and go without the model.
+        Loader {
+            id: trayIcons
+            readonly property bool shown: status === Loader.Ready && root.tray.panelCount > 0
+            visible: shown
+            active: root.tray.available
+            source: "TrayIcons.qml"
+            Binding {
+                target: trayIcons.item
+                property: "vertical"
+                value: compact.vertical
+                when: trayIcons.status === Loader.Ready
+            }
+            Binding {
+                target: trayIcons.item
+                property: "iconSize"
+                value: compact.iconSize
+                when: trayIcons.status === Loader.Ready
+            }
+        }
 
         Loader {
             id: network
