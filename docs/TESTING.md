@@ -43,7 +43,8 @@ In the viewer:
 - [ ] Starting and quitting an app with the popup closed adds and removes its icon; then the popup and the Tray page list the same apps, once each
 - [ ] Popup: one pill per tray app after the tiles, passive ones included; the main part does the left-click action and ≡ opens the menu; closing the popup closes a menu opened from it
 - [ ] The Tray row's › opens the Tray page: every app, passive and panel-hidden ones marked; a row click does the main action, ≡ opens the menu
-- [ ] With tray apps on and `hiddenPanelSni` set to an app's Id (no settings page yet; edit the applet's config), its icon leaves the panel and stays in the popup
+- [ ] Settings → General → Hidden from the panel: lists the tray apps running now with their icon and title, plus any hidden app that isn't running ("not running"); the whole list is greyed out while "Tray apps" is off; ticking an app enables Apply
+- [ ] With tray apps on, an app ticked there leaves the panel after Apply and stays in the popup; unticking it brings it back; a hidden app that isn't running can be unticked, and its row stays until the settings are reopened
 - [ ] An app asking for attention switches to its attention icon and shows in the panel
 
 Only in the real panel (Lumelle in plasmashell, without the stock System Tray):

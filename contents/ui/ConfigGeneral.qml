@@ -18,6 +18,8 @@ KCM.SimpleKCM {
     property var cfg_panelIndicators: []
     property alias cfg_showBatteryPercent: batteryPercentCheck.checked
     property alias cfg_showPanelTrayIcons: trayIconsCheck.checked
+    // Ids of the tray apps kept out of the panel
+    property var cfg_hiddenPanelSni: []
     property var cfg_tiles: []
     property alias cfg_showSliders: slidersCheck.checked
     property alias cfg_showMedia: mediaCheck.checked
@@ -25,8 +27,6 @@ KCM.SimpleKCM {
     property alias cfg_showPrintQueue: printQueueCheck.checked
     // Kept by the popup, not edited here
     property var cfg_colorHistory
-    property var cfg_hiddenPanelSni
-    property var cfg_hiddenPanelSniDefault
     property string cfg_lightColorScheme
     property string cfg_darkColorScheme
     property string cfg_lightPlasmaStyle
@@ -46,6 +46,7 @@ KCM.SimpleKCM {
     property var cfg_panelIndicatorsDefault
     property bool cfg_showBatteryPercentDefault
     property bool cfg_showPanelTrayIconsDefault
+    property var cfg_hiddenPanelSniDefault
     property var cfg_tilesDefault
     property bool cfg_showSlidersDefault
     property bool cfg_showMediaDefault
@@ -111,6 +112,55 @@ KCM.SimpleKCM {
         { id: "custom1", name: page.cfg_custom1Name || i18n("Custom tile 1"), icon: page.cfg_custom1Icon || "system-run-symbolic" },
         { id: "custom2", name: page.cfg_custom2Name || i18n("Custom tile 2"), icon: page.cfg_custom2Icon || "system-run-symbolic" }
     ]
+    // The tray apps running now, then the hidden Ids of apps that aren't, so those can still be
+    // unticked: [{ id, name, icon, running, passive }]. One row per Id: hiding goes by Id, so
+    // two items of one app go together.
+    readonly property var hiddenTrayIds: Array.from(cfg_hiddenPanelSni || [])
+    // The rows for apps that aren't running come from the list as it was saved, not as it's
+    // being edited: unticking one keeps its row (it can be ticked again), and a tick doesn't
+    // rebuild the list under the checkbox being clicked.
+    property var savedHiddenTrayIds: []
+    Component.onCompleted: savedHiddenTrayIds = hiddenTrayIds
+    // The loaded TrayModelBackend, or null without the private module (as TrayControl.backend)
+    readonly property var trayBackend: trayLoader.status === Loader.Ready ? trayLoader.item : null
+    readonly property var trayEntries: {
+        const items = trayBackend ? trayBackend.sniItems : [];
+        const seen = [];
+        const entries = [];
+        for (const sni of items) {
+            // Without an Id an app can't be told apart, so it can't be hidden either
+            if (!sni.id || seen.includes(sni.id)) {
+                continue;
+            }
+            seen.push(sni.id);
+            entries.push({
+                id: sni.id,
+                // The backend falls back to the D-Bus address for an app without a title
+                name: sni.title !== sni.source ? sni.title : sni.id,
+                icon: sni.icon,
+                running: true,
+                passive: sni.passive
+            });
+        }
+        // By name: the model's order is just the order the apps registered in this process
+        entries.sort((a, b) => a.name.localeCompare(b.name));
+        for (const id of savedHiddenTrayIds) {
+            if (!seen.includes(id)) {
+                seen.push(id);
+                entries.push({ id: id, name: id, icon: "", running: false, passive: false });
+            }
+        }
+        return entries;
+    }
+
+    function setTrayHidden(id, hidden) {
+        const ids = hiddenTrayIds.filter(x => x !== id);
+        if (hidden) {
+            ids.push(id);
+        }
+        cfg_hiddenPanelSni = ids;
+    }
+
     readonly property var allIndicators: [
         { id: "notifications", name: i18n("Notifications"), icon: "notification-active-symbolic" },
         { id: "network", name: i18n("Network"), icon: "network-wireless-symbolic" },
@@ -256,6 +306,82 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: trayIconsCheck
             text: i18n("Tray apps, left of the indicators (they're always in the popup)")
+        }
+
+        ColumnLayout {
+            Kirigami.FormData.label: i18n("Hidden from the panel:")
+            Kirigami.FormData.labelAlignment: Qt.AlignTop
+            enabled: trayIconsCheck.checked
+            spacing: 0
+
+            // The running tray apps. The settings window has a QML engine of its own
+            // (PlasmaQuick::ConfigView creates one), so the applet's root.tray can't be reached
+            // from here, and Plasmoid on this side is the bare Plasma::Applet, which exposes no
+            // QML items. This is a second StatusNotifierModel, but not a second tray: every
+            // model in a process reads the same StatusNotifierItemHost (one per process), so
+            // it adds no D-Bus host or call, and it only lives while this page is open.
+            // Hidden: a layout skips it.
+            Loader {
+                id: trayLoader
+                visible: false
+                source: "backends/TrayModelBackend.qml"
+            }
+
+            Repeater {
+                model: page.trayEntries
+
+                delegate: RowLayout {
+                    id: trayRow
+
+                    required property var modelData
+                    readonly property bool hidden: page.hiddenTrayIds.includes(modelData.id)
+
+                    spacing: Kirigami.Units.smallSpacing
+
+                    QQC2.CheckBox {
+                        checked: trayRow.hidden
+                        onToggled: page.setTrayHidden(trayRow.modelData.id, checked)
+                        Accessible.name: trayRow.modelData.name
+                    }
+                    Kirigami.Icon {
+                        Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                        Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                        source: trayRow.modelData.icon || "application-x-executable-symbolic"
+                        opacity: trayRow.modelData.running ? 1 : 0.5
+                    }
+                    QQC2.Label {
+                        text: trayRow.modelData.name
+                        textFormat: Text.PlainText
+                        opacity: trayRow.modelData.running ? 1 : 0.6
+                    }
+                    QQC2.Label {
+                        visible: text !== ""
+                        text: !trayRow.modelData.running ? i18n("not running")
+                            : trayRow.modelData.passive ? i18n("idle, only in the popup now")
+                            : ""
+                        font: Kirigami.Theme.smallFont
+                        opacity: 0.7
+                    }
+                }
+            }
+
+            QQC2.Label {
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 18
+                visible: page.trayEntries.length === 0
+                text: trayLoader.status === Loader.Error
+                    ? i18n("The running tray apps can't be listed here.")
+                    : i18n("No tray apps are running.")
+                opacity: 0.7
+                wrapMode: Text.WordWrap
+            }
+            QQC2.Label {
+                Layout.topMargin: Kirigami.Units.smallSpacing
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 18
+                text: i18n("Ticked apps stay in the popup. Apps show up here while they're running, and hidden ones also when they aren't, so they can be unticked.")
+                font: Kirigami.Theme.smallFont
+                opacity: 0.7
+                wrapMode: Text.WordWrap
+            }
         }
 
         Item {
