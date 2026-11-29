@@ -113,14 +113,17 @@ KCM.SimpleKCM {
         { id: "custom2", name: page.cfg_custom2Name || i18n("Custom tile 2"), icon: page.cfg_custom2Icon || "system-run-symbolic" }
     ]
     // The tray apps running now, then the hidden Ids of apps that aren't, so those can still be
-    // unticked: [{ id, name, icon, running, passive }]. One row per Id: hiding goes by Id, so
+    // unticked: [{ id, source, name, running, passive }]. One row per Id: hiding goes by Id, so
     // two items of one app go together.
     readonly property var hiddenTrayIds: Array.from(cfg_hiddenPanelSni || [])
     // The rows for apps that aren't running come from the list as it was saved, not as it's
     // being edited: unticking one keeps its row (it can be ticked again), and a tick doesn't
     // rebuild the list under the checkbox being clicked.
     property var savedHiddenTrayIds: []
-    Component.onCompleted: savedHiddenTrayIds = hiddenTrayIds
+    Component.onCompleted: {
+        savedHiddenTrayIds = hiddenTrayIds;
+        syncShownTrayEntries();
+    }
     // The loaded TrayModelBackend, or null without the private module (as TrayControl.backend)
     readonly property var trayBackend: trayLoader.status === Loader.Ready ? trayLoader.item : null
     readonly property var trayEntries: {
@@ -137,7 +140,7 @@ KCM.SimpleKCM {
                 id: sni.id,
                 // The backend falls back to the D-Bus address for an app without a title
                 name: sni.title !== sni.source ? sni.title : sni.id,
-                icon: sni.icon,
+                source: sni.source,
                 running: true,
                 passive: sni.passive
             });
@@ -147,11 +150,25 @@ KCM.SimpleKCM {
         for (const id of savedHiddenTrayIds) {
             if (!seen.includes(id)) {
                 seen.push(id);
-                entries.push({ id: id, name: id, icon: "", running: false, passive: false });
+                entries.push({ id: id, source: "", name: id, running: false, passive: false });
             }
         }
         return entries;
     }
+    // What the rows repeat over. The backend hands out a new item list whenever any app changes
+    // its icon, tooltip or status, and a Repeater over a new array recreates every row (losing a
+    // click in progress and keyboard focus). So this only changes when the rows themselves do;
+    // each row reads its icon live from the backend.
+    property var shownTrayEntries: []
+    property string shownTrayKey: ""
+    function syncShownTrayEntries() {
+        const key = JSON.stringify(trayEntries);
+        if (key !== shownTrayKey) {
+            shownTrayKey = key;
+            shownTrayEntries = trayEntries;
+        }
+    }
+    onTrayEntriesChanged: syncShownTrayEntries()
 
     function setTrayHidden(id, hidden) {
         const ids = hiddenTrayIds.filter(x => x !== id);
@@ -328,13 +345,14 @@ KCM.SimpleKCM {
             }
 
             Repeater {
-                model: page.trayEntries
+                model: page.shownTrayEntries
 
                 delegate: RowLayout {
                     id: trayRow
 
                     required property var modelData
                     readonly property bool hidden: page.hiddenTrayIds.includes(modelData.id)
+                    readonly property var sni: page.trayBackend && modelData.source !== "" ? (page.trayBackend.bySource[modelData.source] ?? null) : null
 
                     spacing: Kirigami.Units.smallSpacing
 
@@ -346,7 +364,7 @@ KCM.SimpleKCM {
                     Kirigami.Icon {
                         Layout.preferredWidth: Kirigami.Units.iconSizes.small
                         Layout.preferredHeight: Kirigami.Units.iconSizes.small
-                        source: trayRow.modelData.icon || "application-x-executable-symbolic"
+                        source: (trayRow.sni && trayRow.sni.icon) || "application-x-executable-symbolic"
                         opacity: trayRow.modelData.running ? 1 : 0.5
                     }
                     QQC2.Label {
@@ -367,7 +385,7 @@ KCM.SimpleKCM {
 
             QQC2.Label {
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 18
-                visible: page.trayEntries.length === 0
+                visible: page.shownTrayEntries.length === 0
                 text: trayLoader.status === Loader.Error
                     ? i18n("The running tray apps can't be listed here.")
                     : i18n("No tray apps are running.")
