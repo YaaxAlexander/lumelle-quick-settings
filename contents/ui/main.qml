@@ -130,6 +130,15 @@ PlasmoidItem {
         });
     }
 
+    // Only inside plasmashell. Anywhere else (plasmoidviewer) it would start a second Klipper
+    // in that process: a second watcher of the clipboard writing to the same history database,
+    // which deletes the saved history on start when history isn't kept between sessions, and
+    // Klipper's global shortcuts (Meta+V…) registered again under that program's name.
+    Loader {
+        active: Qt.application.name === "plasmashell"
+        source: "KlipperHolder.qml"
+    }
+
     DBus.DBusServiceWatcher {
         id: klipper
         busType: DBus.BusType.Session
