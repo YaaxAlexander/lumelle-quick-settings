@@ -29,7 +29,7 @@ FocusScope {
     // ---- Tabs ----
     readonly property var tabs: {
         const t = [{ key: "controls", label: i18n("Controls") }];
-        if (notificationsLoader.status === Loader.Ready && notificationsLoader.item.available) {
+        if (notificationsLoader.status === Loader.Ready && notificationsLoader.item !== null && notificationsLoader.item.available) {
             t.push({ key: "notifications", label: i18n("Notifications") });
         }
         return t;
@@ -38,7 +38,8 @@ FocusScope {
     // Falls back to Controls when the chosen tab is switched off or failed to load
     readonly property string effectiveTab: tabs.some(t => t.key === currentTab) ? currentTab : "controls"
     readonly property int currentTabIndex: Math.max(0, tabs.findIndex(t => t.key === effectiveTab))
-    readonly property int unreadCount: notificationsLoader.status === Loader.Ready ? notificationsLoader.item.unreadCount : 0
+    readonly property int unreadCount: notificationsLoader.status === Loader.Ready && notificationsLoader.item !== null
+        ? notificationsLoader.item.unreadCount : 0
 
     function selectTab(key) {
         currentTab = key;

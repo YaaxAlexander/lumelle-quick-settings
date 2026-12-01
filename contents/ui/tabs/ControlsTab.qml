@@ -48,7 +48,7 @@ Item {
 
             Loader {
                 id: volumeRow
-                readonly property bool shown: status === Loader.Ready && item.available
+                readonly property bool shown: status === Loader.Ready && item !== null && item.available
                 Layout.fillWidth: true
                 visible: shown
                 active: Plasmoid.configuration.showSliders
@@ -56,7 +56,7 @@ Item {
             }
             Loader {
                 id: microphoneRow
-                readonly property bool shown: status === Loader.Ready && item.available
+                readonly property bool shown: status === Loader.Ready && item !== null && item.available
                 Layout.fillWidth: true
                 visible: shown
                 active: Plasmoid.configuration.showSliders
@@ -64,7 +64,7 @@ Item {
             }
             Loader {
                 id: brightnessRows
-                readonly property bool shown: status === Loader.Ready && item.available
+                readonly property bool shown: status === Loader.Ready && item !== null && item.available
                 Layout.fillWidth: true
                 visible: shown
                 active: Plasmoid.configuration.showSliders
@@ -99,7 +99,7 @@ Item {
 
                 delegate: Loader {
                     required property string modelData
-                    readonly property bool shown: status === Loader.Ready && item.available
+                    readonly property bool shown: status === Loader.Ready && item !== null && item.available
 
                     visible: shown
                     source: controls.tileFiles[modelData] ? "../tiles/" + controls.tileFiles[modelData] : ""
@@ -128,7 +128,7 @@ Item {
 
         // The way to the Tray page, with the number of apps
         Loader {
-            readonly property bool shown: status === Loader.Ready && item.available
+            readonly property bool shown: status === Loader.Ready && item !== null && item.available
             Layout.fillWidth: true
             visible: shown
             active: root.tray.available
@@ -136,7 +136,7 @@ Item {
         }
 
         Loader {
-            readonly property bool shown: status === Loader.Ready && item.available
+            readonly property bool shown: status === Loader.Ready && item !== null && item.available
             Layout.fillWidth: true
             visible: shown
             active: Plasmoid.configuration.showMedia
@@ -145,7 +145,7 @@ Item {
 
         // Pop up like the media card while there is something to show
         Loader {
-            readonly property bool shown: status === Loader.Ready && item.available
+            readonly property bool shown: status === Loader.Ready && item !== null && item.available
             Layout.fillWidth: true
             visible: shown
             active: Plasmoid.configuration.showDevices
@@ -153,7 +153,7 @@ Item {
         }
 
         Loader {
-            readonly property bool shown: status === Loader.Ready && item.available
+            readonly property bool shown: status === Loader.Ready && item !== null && item.available
             Layout.fillWidth: true
             visible: shown
             active: Plasmoid.configuration.showPrintQueue
