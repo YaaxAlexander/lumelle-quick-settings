@@ -28,11 +28,12 @@ Rectangle {
     }
 
     // CUPS doesn't always signal queue changes (the Printers applet works around it the
-    // same way): reload while there are jobs
+    // same way): reload while there are jobs and the popup is open. Opening it already
+    // reloads once (below), so no triggeredOnStart.
     Timer {
         interval: 10000
         repeat: true
-        running: activeJobs.activeCount > 0
+        running: activeJobs.activeCount > 0 && root.expanded
         onTriggered: jobs.getJobs()
     }
 

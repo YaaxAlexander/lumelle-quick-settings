@@ -46,6 +46,10 @@ Item {
             ipv6Leak = false;
             return;
         }
+        // No shell while the popup is closed: the Timer below checks again on opening
+        if (!root.expanded) {
+            return;
+        }
         leakChecker.connectSource("sh -c 'ip -6 route get 2001:4860:4860::8888 2>/dev/null | grep -o \"dev [^ ]*\" | head -1 | cut -d\" \" -f2; "
             + "echo ---; nmcli -t -f DEVICE,TYPE connection show --active' # " + Date.now());
     }
