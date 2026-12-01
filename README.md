@@ -22,7 +22,7 @@ Like Laetum, it talks to the same Plasma components as the built-in tray applets
 
 - **Tiles as pills**, in two columns by default and up to four when the popup is dragged wider. Click a tile to toggle it; the › segment on its right is a separate button that opens more options
 - **Popup size:** drag its side edge to set the width (22 to 47 grid units); the height follows the content, also when tiles or rows are hidden
-- **Sliders at the top:** volume, microphone (the default input device) and brightness, one brightness slider per display that supports it. The › of the volume and microphone sliders opens the Sound page; the › of brightness opens the **Display** page, with Dark Mode and Night Light. Without adjustable brightness, a Display row leads there instead
+- **Sliders at the top:** volume, microphone (the default input device) and brightness, one brightness slider per display that supports it. The › of the volume and microphone sliders opens the Sound page; the › of brightness opens the **Display** page, with Dark Mode and Night Light. Without adjustable brightness, a Display row leads there instead. With a keyboard backlight, a keyboard brightness slider in whole levels sits below
 - **Header** on the popup's own background: a **battery pill** (on laptops; click it for the Battery page with every battery, the power mode and the apps blocking sleep), a **keyboard layout pill** (layout name, flag, or both; it can be hidden), and round buttons for a region screenshot (right-click or press and hold for the other modes), System Settings and Power (lock, sleep, hibernate, restart, shut down, switch user, log out)
 - **Two tabs**, **Controls** and **Notifications** (with an unread badge); the Notifications tab can be switched off
 - **Built-in tiles:** Wi-Fi, Bluetooth, Night Light, Do Not Disturb, Airplane Mode, Power Mode, Microphone, KDE Connect, Keep awake, Dark Mode, Clipboard, Color Picker, Screenshot, Hotspot and VPN, plus two **custom tiles** that run your own commands. Night Light, Dark Mode, Screenshot and the custom tiles are off by default; turn them on in the settings
@@ -118,7 +118,7 @@ Right-click the panel button → **Configure Lumelle Quick Settings…**.
 | Tray apps, left of the indicators | Tray app icons in the panel too (off by default; tray apps are always in the popup) |
 | Hidden from the panel | Tray apps to keep out of the panel; they stay in the popup. Lists the running apps, and hidden ones also while they aren't running. Apps are matched by their Id, so apps that share one are hidden together. Only active while tray apps are shown in the panel |
 | Tiles | Which tiles appear, and their order |
-| Show | Volume, microphone and brightness sliders; media player (off by default); removable devices; print queue |
+| Show | Volume, microphone and brightness sliders; keyboard brightness; media player (off by default); removable devices; print queue |
 | Tabs | Show or hide the Notifications tab |
 | Header | Compact header: less padding around the round buttons, lower pills and a smaller page title |
 | Header buttons | Default or Large |

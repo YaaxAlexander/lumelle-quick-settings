@@ -37,6 +37,10 @@
     <entry name="showSliders" type="Bool">
       <default>true</default>
     </entry>
+    <!-- Keyboard backlight slider under the brightness one; only with sliders on and a backlight -->
+    <entry name="showKeyboardBrightness" type="Bool">
+      <default>true</default>
+    </entry>
     <entry name="showMedia" type="Bool">
       <default>false</default>
     </entry>

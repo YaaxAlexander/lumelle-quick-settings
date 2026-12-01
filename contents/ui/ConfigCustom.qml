@@ -53,6 +53,8 @@ KCM.SimpleKCM {
     property var cfg_tilesDefault
     property var cfg_showSliders
     property var cfg_showSlidersDefault
+    property var cfg_showKeyboardBrightness
+    property var cfg_showKeyboardBrightnessDefault
     property var cfg_showMedia
     property var cfg_showMediaDefault
     property var cfg_showDevices

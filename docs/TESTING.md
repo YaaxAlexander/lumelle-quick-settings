@@ -104,6 +104,7 @@ Only in the real panel (Lumelle in plasmashell, without the stock System Tray):
 - [ ] Microphone slider, mute button and the number follow the default input device and stay in sync with the Microphone tile and the tray; › opens the Sound page; the row is hidden without an input device and with the sliders switched off
 - [ ] Brightness slider appears on a laptop or with a DDC/CI monitor; its › opens the Display page (with several screens, only the first slider has it)
 - [ ] Without adjustable brightness a Display row (icon, label, ›, no slider) takes its place and opens the same page; hidden with the sliders switched off
+- [ ] Keyboard brightness slider under the brightness one, only with a keyboard backlight; it moves in whole levels, the Fn keys move it while the popup is open, no OSD when dragging it, and the Keyboard brightness setting (or the sliders one) hides it
 - [ ] Media card is off by default; once switched on in the settings it appears while something plays; buttons and progress work; clicking the card raises the player
 - [ ] Removable devices card appears with a USB stick plugged in; clicking opens it (mounting first); eject unmounts and powers it off, or says it's in use
 - [ ] Print queue card appears while printing; cancel removes the job

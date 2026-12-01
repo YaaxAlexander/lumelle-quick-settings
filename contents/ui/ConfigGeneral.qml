@@ -23,6 +23,7 @@ KCM.SimpleKCM {
     property var cfg_hiddenPanelSni: []
     property var cfg_tiles: []
     property alias cfg_showSliders: slidersCheck.checked
+    property alias cfg_showKeyboardBrightness: keyboardBrightnessCheck.checked
     property alias cfg_showMedia: mediaCheck.checked
     property alias cfg_showDevices: devicesCheck.checked
     property alias cfg_showPrintQueue: printQueueCheck.checked
@@ -52,6 +53,7 @@ KCM.SimpleKCM {
     property var cfg_hiddenPanelSniDefault
     property var cfg_tilesDefault
     property bool cfg_showSlidersDefault
+    property bool cfg_showKeyboardBrightnessDefault
     property bool cfg_showMediaDefault
     property bool cfg_showDevicesDefault
     property bool cfg_showPrintQueueDefault
@@ -443,6 +445,11 @@ KCM.SimpleKCM {
             id: slidersCheck
             Kirigami.FormData.label: i18n("Show:")
             text: i18n("Volume, microphone and brightness sliders")
+        }
+        QQC2.CheckBox {
+            id: keyboardBrightnessCheck
+            text: i18n("Keyboard brightness")
+            enabled: slidersCheck.checked
         }
         QQC2.CheckBox {
             id: mediaCheck
