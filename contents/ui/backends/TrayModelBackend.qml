@@ -66,6 +66,11 @@ Item {
     // writing one key does not rebuild everything by itself; rebuild() is
     // batched through Qt.callLater instead.
     property var rows: ({})
+    // DataEngineSource -> the delegate that wrote rows[source].  Kept apart from the rows,
+    // which views see.  An app that unregisters and comes back under the same source gets a
+    // new delegate before the old one is destroyed (destruction can be deferred), so remove()
+    // only drops an entry its caller still owns.
+    property var owners: ({})
     property bool rebuildQueued: false
     // Set while the bridge itself is being destroyed (its Loader turned inactive). The row
     // delegates' onDestruction still call remove(), and a rebuild queued then would run after
@@ -139,14 +144,30 @@ Item {
             passive: row.itemStatus === PlasmaCore.Types.PassiveStatus,
             attention: row.itemStatus === PlasmaCore.Types.NeedsAttentionStatus
         }
+        owners[source] = row
         queueRebuild()
     }
 
-    function remove(source) {
-        if (dying || rows[source] === undefined)
+    function remove(source, owner) {
+        if (dying || rows[source] === undefined || owners[source] !== owner)
             return
         delete rows[source]
+        delete owners[source]
         queueRebuild()
+    }
+
+    // Tooltips may carry rich text: drop the tags, then decode the basic entities.
+    // &amp; goes last, so "&amp;lt;" stays the text "&lt;" instead of becoming "<".
+    function plainText(text) {
+        return text.replace(/<[^>]*>/g, "")
+            .replace(/&lt;/g, "<")
+            .replace(/&gt;/g, ">")
+            .replace(/&quot;/g, "\"")
+            .replace(/&#39;/g, "'")
+            .replace(/&apos;/g, "'")
+            .replace(/&nbsp;/g, "\u00a0")
+            .replace(/&amp;/g, "&")
+            .trim()
     }
 
     SystemTrayPrivate.StatusNotifierModel {
@@ -176,13 +197,13 @@ Item {
             // Like the stock tray: apps such as Discord only set the tooltip title
             readonly property string itemTitle: model.Title || model.ToolTipTitle || ""
             // Plain text for the tile and the panel tooltip. Tooltips may carry
-            // rich text (KStatusNotifierItem allows it); the tags are dropped.
+            // rich text (KStatusNotifierItem allows it); see plainText().
             readonly property string itemDescription: {
-                const sub = (model.ToolTipSubTitle || "").replace(/<[^>]*>/g, "").trim()
+                const sub = bridge.plainText(model.ToolTipSubTitle || "")
                 if (sub !== "")
                     return sub
                 const tip = model.ToolTipTitle || ""
-                return tip !== itemTitle ? tip.replace(/<[^>]*>/g, "").trim() : ""
+                return tip !== itemTitle ? bridge.plainText(tip) : ""
             }
             readonly property int itemStatus: model.Status ?? PlasmaCore.Types.UnknownStatus
             // As the stock tray (StatusNotifierItem.qml): the attention icon
@@ -205,12 +226,15 @@ Item {
             property string rowKey: ""
 
             function sync() {
+                // A source change on a live delegate: its old entry would never be removed
+                if (rowKey !== "" && rowKey !== source)
+                    bridge.remove(rowKey, row)
                 rowKey = source
                 bridge.upsert(row)
             }
 
             Component.onCompleted: sync()
-            Component.onDestruction: bridge.remove(rowKey)
+            Component.onDestruction: bridge.remove(rowKey, row)
             onIndexChanged: sync()
             onSourceChanged: sync()
             onItemIdChanged: sync()
