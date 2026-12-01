@@ -8,6 +8,7 @@
                 "Name": "pcmciakai"
             }
         ],
+        "BugReportUrl": "https://github.com/YaaxAlexander/lumelle-quick-settings/issues",
         "Category": "System Information",
         "Description": "Quick settings and system tray in one popup for the top panel, forked from Laetum Control Center",
         "Icon": "preferences-system-symbolic",
