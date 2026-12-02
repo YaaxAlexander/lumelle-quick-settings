@@ -16,7 +16,7 @@ Like Laetum, it talks to the same Plasma components as the built-in tray applets
 </p>
 <p align="center"><sub>Offscreen renders of the plasmoid itself (Qt's <code>grabToImage</code>), with Breeze, a simulated battery and simulated audio devices. There was no network, Bluetooth, brightness, keyboard layout or tray service, so the Wi-Fi, Airplane Mode, Power Mode and Hotspot tiles, the brightness slider, the keyboard layout pill and the tray apps are missing, as is the Clipboard tile, which only exists inside plasmashell; Bluetooth shows Off. Left: default settings. Right: the popup dragged wider, with more tiles.</sub></p>
 
-> **Status: 0.1.0, early version.** It is in daily use on one laptop, on a top panel, with Plasma 6.8.3 on Wayland. Other panel positions and Plasma versions are untested. Bugs and ideas are welcome as [issues](../../issues).
+> **Status: 0.2.0, early version.** It is in daily use on one laptop, on a top panel, with Plasma 6.8.3 on Wayland. Other panel positions and Plasma versions are untested. Bugs and ideas are welcome as [issues](../../issues).
 
 ## Features
 
@@ -80,7 +80,15 @@ Lumelle replaces the System Tray widget, which can be removed from the panel:
 
 ## Install
 
-There are no release packages yet. Install from a checkout of this repository:
+**From the KDE Store:** right-click the panel → **Add Widgets…** → **Get New Widgets** → **Download New Plasma Widgets**, and search for **Lumelle Quick Settings**.
+
+**From a release:** download the `.plasmoid` file from [Releases](../../releases) and install it:
+
+```bash
+kpackagetool6 -t Plasma/Applet -i lumelle-quick-settings-0.2.0.plasmoid
+```
+
+**From source:** install from a checkout of this repository:
 
 ```bash
 git clone https://github.com/YaaxAlexander/lumelle-quick-settings.git
@@ -157,7 +165,7 @@ This widget uses some of Plasma's **private** QML modules, the same ones the tra
 
 ## AI Disclosure
 
-Laetum Control Center, the base of this fork, was already written mostly with the help of AI tools. In this fork, the code and the documentation were written by Claude (Anthropic) through Claude Code, and changes were audited by a separate Claude instance acting as reviewer. Yaax decided the architecture, the scope and the design, and tested each stage by hand, first in `plasmoidviewer` and, from the tray stage on, in a real top panel (Plasma 6.8.3, Wayland). The automated checks (offscreen runs with an isolated configuration, and private test D-Bus buses with simulated tray apps) and the offscreen screenshots in this README were made by Claude.
+Laetum Control Center, the base of this fork, was already written mostly with the help of AI tools. In this fork, the code and the documentation were written by Claude (Anthropic) through Claude Code, and changes were audited by a separate Claude instance acting as reviewer. Yaax decided the architecture, the scope and the design, and tested each stage by hand, first in `plasmoidviewer` and, from the tray stage on, in a real top panel (Plasma 6.8.3, Wayland). The automated checks (offscreen runs with an isolated configuration, and private test D-Bus buses with simulated tray apps) and the offscreen screenshots in this README were made by Claude. Version 0.1.0 also got an independent technical audit by Gemini (Google), kept in [docs/AUDIT.md](docs/AUDIT.md); 0.2.0 fixes some of its findings and the rest are still open.
 
 Because the code is largely AI-generated, it builds on the collective work of countless developers who share their knowledge openly — and it should give back in the same way. For this reason, this project is and must always remain open source.
 
