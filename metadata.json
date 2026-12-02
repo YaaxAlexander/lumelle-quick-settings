@@ -12,7 +12,7 @@
         "Category": "System Information",
         "Description": "Quick settings and system tray in one popup for the top panel, forked from Laetum Control Center",
         "Icon": "preferences-system-symbolic",
-        "Id": "local.lumelle.quicksettings",
+        "Id": "io.github.yaaxalexander.lumellequicksettings",
         "License": "GPL-3.0-or-later",
         "Name": "Lumelle Quick Settings",
         "Version": "0.1.0",
